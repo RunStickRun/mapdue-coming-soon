@@ -5,7 +5,7 @@
      1. Remove the HERO PENDING chip (hero subhead) once Salvador signs the hero.
      2. Remove the .preview-flag banner.
      3. Remove <meta name="robots" content="noindex,nofollow">.
-     4. Swap placeholders: drop Graphics' files into preview/img/shots/ (names listed at SHOT_FILES in the script); remove any frame still empty.
+     4. Swap placeholders: replace count-audit and stock-locations images (drawn from UI code) with real demo-login screenshots.
      5. Set CONTACT_EMAIL and wire form delivery; link real Terms and Privacy pages.
      6. Move og-image.png to the site root. -->
 <meta charset="utf-8">
@@ -90,7 +90,8 @@ h2{font-size:clamp(28px,4.6vw,42px);line-height:1.12;letter-spacing:-.02em;font-
 .thumb{margin-top:auto;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
 .shot .ph.ph-hero{aspect-ratio:16/10;min-height:0;font-size:15px;margin:0;border:0;border-radius:0}
 .ph small{display:block;margin-top:4px;font-family:ui-monospace,Menlo,monospace;font-size:11.5px}
-.shot img,.thumb img{width:100%;height:auto;display:block}
+.shot img,.thumb img{width:100%;height:auto;display:block;aspect-ratio:16/10;object-fit:cover;object-position:top left}
+.shot figcaption{font-size:12.5px;color:var(--muted);padding:8px 12px;border-top:1px solid var(--line);background:var(--card)}
 .ph{margin-top:auto;border:1.5px dashed #CDBF9C;border-radius:10px;min-height:92px;display:grid;place-items:center;text-align:center;font-size:12.5px;color:#7B7360;background:repeating-linear-gradient(135deg,#FBF7EC 0 10px,#F6F0E0 10px 20px);padding:10px}
 .note{margin-top:16px;font-size:14px;color:var(--muted)}
 /* FAQ */
@@ -160,7 +161,7 @@ footer a:hover{text-decoration:underline}
 
 <header class="top">
   <div class="wrap">
-    <a href="#top" aria-label="MapDue home"><img src="../logo.png" data-swap="img/shots/logo-transparent.png" alt="MapDue" width="71" height="40"><!-- TODO(Graphics): no transparent logo exists yet; script swaps to img/shots/logo-transparent.png automatically when present. --></a>
+    <a href="#top" aria-label="MapDue home"><img src="img/logo-transparent.png" alt="MapDue" width="71" height="40"></a>
     <nav class="nav" aria-label="Primary">
       <a href="#how">How it works</a>
       <a href="#features">Features</a>
@@ -195,9 +196,11 @@ footer a:hover{text-decoration:underline}
       <p class="fine">Founding-customer pilot. We set up your first property with you.</p>
     </div>
     <div class="hero-visual">
-      <!-- SHOT: img/shots/site-map.png (doubles as hero; demo property, 4 pins, one pin card open) -->
-      <figure class="shot" data-shot="site-map.png" data-alt="MapDue site map of a demo property with pins and one selected pin card">
-        <div class="ph ph-hero">Demo property shot: 3–5 pins + selected pin card (from Graphics)<br><small>img/shots/site-map.png</small></div>
+      <!-- Demo-property images from Graphics (fictional "Fieldline Co."), 16:10, ~2x for their display size.
+           count-audit and stock-locations images are drawn from UI code; replace with real demo-login screenshots before launch. -->
+      <figure class="shot">
+        <img src="img/card-site-map-demo.png" width="980" height="612" alt="MapDue site map of a demo yard with equipment pins, type filters and one pin card open" fetchpriority="high">
+        <figcaption>Demo property: Fieldline Co., Ridge Yard</figcaption>
       </figure>
       <div class="mascot" aria-hidden="true">
         <img class="still" src="img/mapdude-poster.webp" alt="" width="1000" height="580">
@@ -248,38 +251,39 @@ footer a:hover{text-decoration:underline}
           <h4>Asset profiles</h4>
           <!-- CLAIM: v3 clause "admins can see a change history" cut — history shows only on MapDue staff screens today (portal passes canViewHistory={false}). -->
           <p>One record per machine or piece of equipment. Edits are deliberate: Edit, then Save.</p>
-          <div class="thumb" data-shot="asset-profiles.png" data-alt="MapDue asset profile for a demo machine"><div class="ph">Placeholder: asset profile (demo property, from Graphics)<br><small>img/shots/asset-profiles.png</small></div></div>
+          <div class="thumb"><img src="img/card-asset-header-demo.png" width="612" height="382" decoding="async" alt="MapDue asset profile for a demo machine"></div>
         </article>
         <article class="card">
           <h4>Site map with pins and filters</h4>
           <p>See where each machine lives on the property and filter to the one you need.</p>
-          <div class="thumb" data-shot="site-map.png" data-alt="MapDue site map with pins and type filters on a demo property"><div class="ph">Placeholder: site map with pins and filters (demo property, from Graphics)<br><small>img/shots/site-map.png</small></div></div>
+          <div class="thumb"><img src="img/card-site-map-demo.png" width="980" height="612" decoding="async" alt="MapDue site map with pins and type filters on a demo property"></div>
         </article>
         <article class="card">
           <h4>Property tabs</h4>
           <p>Run more than one site and switch between them.</p>
-          <div class="thumb" data-shot="property-tabs.png" data-alt="MapDue property tabs switching between demo sites"><div class="ph">Placeholder: property tabs (demo property, from Graphics)<br><small>img/shots/property-tabs.png</small></div></div>
+          <div class="thumb"><img src="img/card-property-tabs-demo.png" width="612" height="382" decoding="async" alt="MapDue property tabs switching between demo sites"></div>
         </article>
       </div>
     </div>
 
     <div class="group">
       <h3>Track your inventory</h3>
+      <!-- count-audit and stock-locations images are drawn from UI code; replace with real demo-login screenshots before launch. -->
       <div class="cards">
         <article class="card">
           <h4>Stock by property</h4>
           <p>Every site keeps its own stock list, so you know what's on hand where.</p>
-          <div class="thumb" data-shot="stock-by-property.png" data-alt="MapDue stock list for a demo property"><div class="ph">Placeholder: stock by property (demo property, from Graphics)<br><small>img/shots/stock-by-property.png</small></div></div>
+          <div class="thumb"><img src="img/card-stock-list-demo.png" width="612" height="382" decoding="async" alt="MapDue stock list for a demo property"></div>
         </article>
         <article class="card">
           <h4>Count audits with history</h4>
           <p>Run a count, finish it, and it's locked. Approvals record who signed off and when, and past counts stay on file.</p>
-          <div class="thumb" data-shot="count-audits.png" data-alt="MapDue count audit with approval history on a demo property"><div class="ph">Placeholder: count audit with approval history (demo property, from Graphics)<br><small>img/shots/count-audits.png</small></div></div>
+          <div class="thumb"><img src="img/card-count-audit-demo.png" width="612" height="382" decoding="async" alt="MapDue count audit with approval history on a demo property"></div>
         </article>
         <article class="card">
           <h4>Locations inside a property</h4>
           <p>Organize stock by bin or floor area so your team knows where to look.</p>
-          <div class="thumb" data-shot="inventory-locations.png" data-alt="MapDue stock organized by bin and floor area on a demo property"><div class="ph">Placeholder: stock locations (bins / floor areas) (demo property, from Graphics)<br><small>img/shots/inventory-locations.png</small></div></div>
+          <div class="thumb"><img src="img/card-stock-locations-demo.png" width="612" height="382" decoding="async" alt="MapDue stock organized by bin and floor area on a demo property"></div>
         </article>
       </div>
     </div>
@@ -295,12 +299,12 @@ footer a:hover{text-decoration:underline}
         <article class="card">
           <h4>Tickets on their own page</h4>
           <p>Every work request gets an ID and moves through a list you can filter.</p>
-          <div class="thumb" data-shot="tickets.png" data-alt="MapDue tickets list with filters on a demo property"><div class="ph">Placeholder: tickets list (demo property, from Graphics)<br><small>img/shots/tickets.png</small></div></div>
+          <div class="thumb"><img src="img/card-tickets-toolbar-demo.png" width="612" height="382" decoding="async" alt="MapDue tickets list with filters on a demo property"></div>
         </article>
         <article class="card">
           <h4>Team invites</h4>
           <p>Bring your people in by invite.</p>
-          <div class="thumb" data-shot="team-invites.png" data-alt="MapDue team invite panel for a demo company"><div class="ph">Placeholder: team invites (demo property, from Graphics)<br><small>img/shots/team-invites.png</small></div></div>
+          <div class="thumb"><img src="img/card-invites-demo.png" width="612" height="382" decoding="async" alt="MapDue team invite panel for a demo company"></div>
         </article>
       </div>
     </div>
@@ -429,26 +433,6 @@ footer a:hover{text-decoration:underline}
 
   var contact = document.getElementById("contact-link");
   if (contact && CONTACT_EMAIL.indexOf("TODO") !== 0) contact.href = "mailto:" + CONTACT_EMAIL;
-
-  /* SHOT_FILES: Graphics drops these into preview/img/shots/ (16:10, 2x PNG). Any frame whose file exists
-     is swapped in automatically; missing ones keep the labeled placeholder.
-     site-map.png (hero + Site map card), asset-profiles.png, property-tabs.png, stock-by-property.png,
-     count-audits.png, inventory-locations.png, tickets.png, team-invites.png, logo-transparent.png (header) */
-  document.querySelectorAll("[data-shot]").forEach(function (box) {
-    var probe = new Image();
-    probe.onload = function () {
-      var img = document.createElement("img");
-      img.src = probe.src; img.alt = box.getAttribute("data-alt") || "";
-      img.width = probe.naturalWidth; img.height = probe.naturalHeight; img.decoding = "async";
-      box.innerHTML = ""; box.appendChild(img);
-    };
-    probe.src = "img/shots/" + box.getAttribute("data-shot");
-  });
-  document.querySelectorAll("img[data-swap]").forEach(function (el) {
-    var probe = new Image();
-    probe.onload = function () { el.src = probe.src; el.style.background = "transparent"; };
-    probe.src = el.getAttribute("data-swap");
-  });
 
   /* MP4 only on wider screens, honoring reduced motion. */
   var vid = document.querySelector(".mascot video");
