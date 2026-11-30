@@ -203,7 +203,8 @@ footer a:hover{text-decoration:underline}
         <figcaption>Demo property: Fieldline Co., Ridge Yard</figcaption>
       </figure>
       <div class="mascot" aria-hidden="true">
-        <img class="still" src="img/mapdude-poster.webp" alt="" width="1000" height="580">
+        <!-- TODO(Graphics): drop mapdude-transparent.png into preview/img/; until then this falls back to the poster still. -->
+        <img class="still" src="img/mapdude-transparent.png" onerror="this.onerror=null;this.src='img/mapdude-poster.webp'" alt="" width="1000" height="580">
         <!-- MP4 only on >=768px (no autoplay video on phones); source attached by script so phones never download it. -->
         <video class="vid" muted loop playsinline preload="none" poster="img/mapdude-poster.webp" data-src="../hero.mp4"></video>
       </div>
