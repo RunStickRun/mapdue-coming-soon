@@ -65,6 +65,9 @@ h1 span{color:var(--gold)}
 /* Fallback only (poster still has a background): soft-edge mask until mapdude-transparent.png exists. No mask/glow/shadow on the transparent PNG. */
 .mascot.fallback{width:120px;top:-48px;-webkit-mask-image:radial-gradient(ellipse 70% 64% at 50% 48%,#000 38%,rgba(0,0,0,.7) 58%,transparent 78%);mask-image:radial-gradient(ellipse 70% 64% at 50% 48%,#000 38%,rgba(0,0,0,.7) 58%,transparent 78%)}
 .mascot img{width:100%;height:auto;background:transparent;box-shadow:none;filter:none}
+/* mapdude-transparent.png is 1000x580 with the character at x 425-648, y 165-548: frame just the character (no mask, no glow). */
+.mascot:not(.fallback){aspect-ratio:223/383;overflow:hidden}
+.mascot:not(.fallback) img{width:448.4%;max-width:none;margin-left:-190.6%;margin-top:-74%}
 /* audience tiles (equal weight) */
 .tri{display:grid;gap:16px;grid-template-columns:1fr}
 .tile{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;display:flex;flex-direction:column;gap:8px;height:100%}
