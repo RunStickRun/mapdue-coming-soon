@@ -6,7 +6,7 @@
      2. Remove the .preview-flag banner.
      3. Remove <meta name="robots" content="noindex,nofollow">.
      4. Swap placeholders: replace count-audit and stock-locations images (drawn from UI code) with real demo-login screenshots.
-     5. Set CONTACT_EMAIL and wire form delivery; link real Terms and Privacy pages.
+     5. CONTACT_EMAIL is set to info@mapdue.com (preview only until forwarding is confirmed). Wire form delivery; link real Terms and Privacy pages.
      6. Move og-image.png to the site root. -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -396,8 +396,8 @@ footer a:hover{text-decoration:underline}
   <div class="wrap">
     <span>© 2026 MapDue · mapdue.com</span>
     <nav aria-label="Footer">
-      <!-- TODO(Salvador): Contact address not picked yet. Set CONTACT_EMAIL in the script; this link updates from it. -->
-      <a href="#contact-todo" id="contact-link">Contact</a>
+      <!-- Contact: info@mapdue.com (preview only until forwarding is confirmed). -->
+      <a href="mailto:info@mapdue.com" id="contact-link">Contact</a>
       <a href="#terms-todo">Terms</a><!-- TODO(Docs): Terms page required before the form goes live (Gate 5) -->
       <a href="#privacy-todo" id="privacy-todo">Privacy</a><!-- TODO(Docs): Privacy Notice page required before the form goes live (Gate 5) -->
     </nav>
@@ -425,9 +425,10 @@ footer a:hover{text-decoration:underline}
        "Know what you have <span>and where it is.</span>"           (v3 VALUE GATE fallback)            */
   var H1_HTML = "Know what you have, where it is, <span>and what it's worth.</span>";
 
-  /* TODO(Salvador): Contact address not picked. Until then the form sends NOTHING (no mailto, no network);
-     it only validates and shows a confirmation. Later: route submissions here (or a form endpoint). */
-  var CONTACT_EMAIL = "TODO-contact@mapdue.invalid";
+  /* Contact address for the footer mailto. Preview only until forwarding is confirmed.
+     The early-access form still sends NOTHING (no mailto, no network); it only validates and shows a confirmation.
+     Later: route submissions here (or a form endpoint) once Terms + Privacy ship. */
+  var CONTACT_EMAIL = "info@mapdue.com";
 
   /* ============================= */
 
@@ -476,7 +477,7 @@ footer a:hover{text-decoration:underline}
       if (bad && !first) first = el;
     });
     if (first) { first.focus(); return; }
-    /* TODO(launch): deliver to CONTACT_EMAIL / form endpoint once Salvador picks it and Terms + Privacy ship. */
+    /* TODO(launch): deliver to CONTACT_EMAIL / form endpoint once forwarding is confirmed and Terms + Privacy ship. */
     ok.classList.add("show");
     ok.focus();
     f.querySelector("button[type=submit]").disabled = true;
