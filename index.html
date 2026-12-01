@@ -1,13 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<!-- Launch-ready root build. Do not merge to main until launch is approved in this chat.
-     1. [done] HERO PENDING chip removed.
-     2. [done] Preview banner removed.
-     3. [done] Search-engine noindex tag removed.
-     4. count-audit and stock-locations images are still drawn from UI code; replace with real demo-login screenshots if Graphics supplies them.
-     5. CONTACT_EMAIL is info@mapdue.com. The early-access form opens a mailto with the request filled in (no backend), then shows a copy fallback if no mail app opens. Confirm info@ forwarding before going live.
-     6. og-image.png at the site root is Graphics' v2 (1200x630, "Know what you have and where it is."). -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>MapDue — Track your equipment and inventory across every property</title>
@@ -18,7 +11,6 @@
 <meta property="og:image" content="https://mapdue.com/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://mapdue.com/og-image.png">
-<!-- No third-party scripts, fonts, analytics or cookies. Inter is self-hosted (OFL, see fonts/). -->
 <style>
 @font-face{font-family:"Inter";src:url("fonts/inter-latin-wght-normal.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
 :root{--gold:#C9A227;--gold-dk:#8A6D12;--ink:#0A0A0A;--ink2:#3A3A3A;--muted:#5E5A50;--paper:#F7F4EC;--card:#FFFDF8;--line:#E4DCCB;--radius:14px}
@@ -179,27 +171,18 @@ footer a:hover{text-decoration:underline}
       <a href="#how">How it works</a>
       <a href="#features">Features</a>
       <a href="#faq">FAQ</a>
-      <!-- TODO(launch): Plans and Log in links once the app is publicly hosted. -->
-    </nav>
+          </nav>
     <a class="btn btn-sm" href="#early-access" data-cta>Get early access</a>
   </div>
 </header>
 
 <main id="main">
-<!-- 1. HERO -->
 <section class="hero" id="top">
   <div class="wrap hero-grid">
     <div>
       <p class="eyebrow">Equipment · Inventory · Every property</p>
-      <!-- ============ H1_VARIABLE ============
-           The H1 is set in ONE place: const H1_HTML in the <script> at the bottom of this file.
-           The text below is the no-JavaScript copy and matches H1_HTML:
-           "Know what you have and where it is."
-           ===================================== -->
-      <h1 id="h1" data-h1>Know what you have <span>and where it is.</span></h1>
-      <!-- VALUE GATE: value clause stays out of the subhead until value tracking is verified.
-           Full wording, once verified: "MapDue tracks your equipment and your inventory across every property, with counts you can trust and an accurate value for everything on hand." -->
-      <p class="sub">MapDue tracks your equipment and your inventory across every property, with counts you can trust.</p>
+            <h1 id="h1" data-h1>Know what you have <span>and where it is.</span></h1>
+            <p class="sub">MapDue tracks your equipment and your inventory across every property, with counts you can trust.</p>
       <div class="cta-row">
         <a class="btn" href="#early-access" data-cta>Get early access</a>
         <a class="link" href="#how">See how it works</a>
@@ -207,51 +190,40 @@ footer a:hover{text-decoration:underline}
       <p class="fine">Early access begins opening in early 2027. We set up your first property with you.</p>
     </div>
     <div class="hero-visual">
-      <!-- Demo-property images from Graphics (fictional "Fieldline Co."), 16:10, ~2x for their display size.
-           count-audit and stock-locations images are drawn from UI code; replace with real demo-login screenshots before launch. -->
-      <figure class="shot">
+            <figure class="shot">
         <img src="img/card-site-map-demo.png" width="980" height="612" alt="MapDue site map of a demo yard with equipment pins, type filters and one pin card open" fetchpriority="high">
         <figcaption>Demo property: Fieldline Co., Ridge Yard</figcaption>
       </figure>
       <div class="mascot" aria-hidden="true">
-        <!-- Static transparent PNG at every width. TODO(Graphics): drop mapdude-transparent.png into preview/img/;
-             until then it falls back to the poster still (with a soft-edge mask via .fallback).
-             The MP4 (hero.mp4) is intentionally NOT used here: there is no transparent video. The file stays in the repo, unused by this page. -->
-        <img src="img/mapdude-transparent.png" onerror="this.onerror=null;this.parentNode.classList.add('fallback');this.src='img/mapdude-poster.webp'" alt="">
+                <img src="img/mapdude-transparent.png" onerror="this.onerror=null;this.parentNode.classList.add('fallback');this.src='img/mapdude-poster.webp'" alt="">
       </div>
     </div>
   </div>
 </section>
 
-<!-- 2. PROBLEM -->
 <section class="band">
   <div class="wrap">
     <h2>Most teams are guessing.</h2>
-    <!-- VALUE_PENDING: swap to full wording once value tracking is verified: "What you own is in one spreadsheet, what's in stock is in another, and what any of it is worth is somebody's best guess. Counts drift, ..." -->
-    <p class="lede">What you own is in one spreadsheet, and what's in stock is in another. Counts drift, equipment goes missing, and the numbers you hand the owner or the accountant don't match what's actually on site.</p>
+        <p class="lede">What you own is in one spreadsheet, and what's in stock is in another. Counts drift, equipment goes missing, and the numbers you hand the owner or the accountant don't match what's actually on site.</p>
     <ul class="bul">
       <li>Equipment gets lost across properties and job sites.</li>
       <li>Stock counts drift and nobody trusts them.</li>
-      <!-- VALUE_PENDING: swap to full wording once value tracking is verified. v3 fallback cuts this bullet: "Nobody can say what it's all worth today." -->
-    </ul>
+          </ul>
   </div>
 </section>
 
-<!-- 3. HOW IT WORKS -->
 <section class="band alt" id="how">
   <div class="wrap">
     <h2>How it works</h2>
     <ol class="steps">
       <li><b>Set up your company and first property.</b>A short guided setup takes you from your invite to your first site.</li>
-      <!-- VALUE_PENDING: swap to full wording once value tracking is verified: "...on each property with what you paid for them." -->
-      <li><b>Add your equipment and your stock.</b>Give each machine its own record, and list the supplies you keep on each property.</li>
+            <li><b>Add your equipment and your stock.</b>Give each machine its own record, and list the supplies you keep on each property.</li>
       <li><b>Invite your team.</b>They find equipment, check stock, run counts and work tickets from one place.</li>
     </ol>
     <div class="after-cta"><a class="btn" href="#early-access" data-cta>Get early access</a><span class="cta-note">Opening in early 2027</span></div>
   </div>
 </section>
 
-<!-- 4. FEATURES (live on main today; each verified in code at c3f33db) -->
 <section class="band" id="features">
   <div class="wrap">
     <h2>What you get today</h2>
@@ -261,8 +233,7 @@ footer a:hover{text-decoration:underline}
       <div class="cards">
         <article class="card">
           <h4>Asset profiles</h4>
-          <!-- CLAIM: v3 clause "admins can see a change history" cut — history shows only on MapDue staff screens today (portal passes canViewHistory={false}). -->
-          <p>One record per machine or piece of equipment. Edits are deliberate: Edit, then Save.</p>
+                    <p>One record per machine or piece of equipment. Edits are deliberate: Edit, then Save.</p>
           <div class="thumb"><img src="img/card-asset-header-demo.png" width="612" height="382" decoding="async" alt="MapDue asset profile for a demo machine"></div>
         </article>
         <article class="card">
@@ -280,8 +251,7 @@ footer a:hover{text-decoration:underline}
 
     <div class="group">
       <h3>Track your inventory</h3>
-      <!-- count-audit and stock-locations images are drawn from UI code; replace with real demo-login screenshots before launch. -->
-      <div class="cards">
+            <div class="cards">
         <article class="card">
           <h4>Stock by property</h4>
           <p>Every site keeps its own stock list, so you know what's on hand where.</p>
@@ -300,11 +270,7 @@ footer a:hover{text-decoration:underline}
       </div>
     </div>
 
-    <!-- VALUE_PENDING: "Know what it's worth" group (v3 VALUE GATE) stays out until Build confirms cost/value and depreciation on main.
-         No cost, value or depreciation fields exist in supabase/migrations at c3f33db. Restore as a .group titled "Know what it's worth" with:
-         - Cost and value on hand: "Record what each item cost and see the total value of the stock on each property."  (VALUE_PENDING)
-         - Depreciation tracking: "Track each asset's estimated book value as it depreciates, based on the cost and useful life you enter."  (VALUE_PENDING) -->
-
+    
     <div class="group">
       <h3>Run the work</h3>
       <div class="cards">
@@ -324,24 +290,19 @@ footer a:hover{text-decoration:underline}
   </div>
 </section>
 
-<!-- 5. WHO IT'S FOR: three equal cards, same size and prominence -->
 <section class="band alt" id="who">
   <div class="wrap">
     <h2>Built for teams that own a lot of stuff.</h2>
     <div class="tri" style="margin-top:24px">
       <div class="tile"><h3>Facilities and property managers</h3><p>Keep track of the equipment and supplies across every building you look after.</p></div>
-      <!-- VALUE_PENDING: swap to full wording once value tracking is verified: "...what shape it's in, and what it's worth." -->
-      <div class="tile"><h3>Field service and rental companies</h3><p>Know where each unit is and what shape it's in.</p></div>
-      <!-- VALUE_PENDING: swap to full wording once value tracking is verified: "...see who approved it, with the value of what's on the shelf." -->
-      <div class="tile"><h3>Warehouses and supply-heavy businesses</h3><p>Count stock by location, lock in every count, and see who approved it.</p></div>
+            <div class="tile"><h3>Field service and rental companies</h3><p>Know where each unit is and what shape it's in.</p></div>
+            <div class="tile"><h3>Warehouses and supply-heavy businesses</h3><p>Count stock by location, lock in every count, and see who approved it.</p></div>
     </div>
     <p class="note">MapDue is for businesses, not consumers.</p>
   </div>
 </section>
 
-<!-- 6. SOCIAL PROOF: hidden until a real quote exists. Do not ship placeholder quotes. -->
 
-<!-- 7. FAQ -->
 <section class="band" id="faq">
   <div class="wrap">
     <h2>Questions</h2>
@@ -350,22 +311,15 @@ footer a:hover{text-decoration:underline}
       <details><summary>What do I get today?</summary><p>Early access begins opening in early 2027. Once we approve your request, you get an invite to MapDue, help setting up your first property, and the features listed above.</p></details>
       <details><summary>Are equipment and inventory the same thing in MapDue?</summary><p>No. Equipment and machines are assets, each with its own record and spot on the map. Parts and supplies are inventory you count by property and location. They live side by side and are never mixed in one list.</p></details>
       <details><summary>Can I use it for more than one property?</summary><p>Yes. Each property has its own tab, its own map and its own stock list.</p></details>
-      <!-- VALUE_PENDING: whole Q hidden until value tracking is verified; match wording to Build's actual method.
-      <details><summary>How does MapDue figure out value?</summary><p>You enter what you paid. MapDue totals the value of stock on hand, and estimates each asset's value from the cost and useful life you enter. Talk to your accountant for tax depreciation.</p></details>
-      -->
-      <!-- TODO(launch): keep or cut. True today: floor plans are uploaded by MapDue staff, not by customers. -->
-      <details><summary>Can I upload a floor plan?</summary><p>Yes. Our team sets up the floor-plan image with you, and your machines are pinned right on it.</p></details>
-      <!-- CS verified 11/30: RLS on every client-facing table scopes customer (portal) users to their own company. -->
-      <details><summary>Is my data shared with other companies?</summary><p>No. Each company only sees its own properties, assets, inventory and tickets.</p></details>
+                  <details><summary>Can I upload a floor plan?</summary><p>Yes. Our team sets up the floor-plan image with you, and your machines are pinned right on it.</p></details>
+            <details><summary>Is my data shared with other companies?</summary><p>No. Each company only sees its own properties, assets, inventory and tickets.</p></details>
     </div>
   </div>
 </section>
 
-<!-- 8. CLOSING CTA + EARLY-ACCESS FORM -->
 <section class="final" id="early-access">
   <div class="wrap">
-    <!-- Reads H1_HTML (set by script). No-JS copy matches the hero; do not edit here. -->
-    <h2 data-h1-text>Know what you have and where it is.</h2>
+        <h2 data-h1-text>Know what you have and where it is.</h2>
     <p class="lede">Get your first property set up with us.</p>
     <div class="after-cta"><span class="cta-note">Early access begins opening in early 2027.</span><a class="link" href="#how">See how it works</a></div>
 
@@ -412,8 +366,7 @@ footer a:hover{text-decoration:underline}
   <div class="wrap">
     <span>© 2026 MapDue · mapdue.com</span>
     <nav aria-label="Footer">
-      <!-- Contact: info@mapdue.com (preview only until forwarding is confirmed). -->
-      <a href="mailto:info@mapdue.com" id="contact-link">Contact</a>
+            <a href="mailto:info@mapdue.com" id="contact-link">Contact</a>
       <a href="/privacy">Privacy</a>
     </nav>
   </div>
