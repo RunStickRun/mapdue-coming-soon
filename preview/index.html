@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<!-- PRE-LAUNCH: remove HERO PENDING chip, preview banner, noindex; swap placeholders.
-     1. Remove the HERO PENDING chip (hero subhead) once Salvador signs the hero.
-     2. Remove the .preview-flag banner.
-     3. Remove <meta name="robots" content="noindex,nofollow">.
+<!-- PRE-LAUNCH: still preview-only on this branch. Do not merge to main until Salvador approves.
+     1. [done] HERO PENDING chip removed.
+     2. [done] Preview banner removed.
+     3. Remove <meta name="robots" content="noindex,nofollow"> before a public launch.
      4. Swap placeholders: replace count-audit and stock-locations images (drawn from UI code) with real demo-login screenshots.
-     5. CONTACT_EMAIL is set to info@mapdue.com (preview only until forwarding is confirmed). Wire form delivery; link real Terms and Privacy pages.
+     5. CONTACT_EMAIL is info@mapdue.com. The early-access form opens a mailto with the request filled in (no backend). Link real Terms and Privacy pages. Confirm info@ forwarding before going live.
      6. Move og-image.png to the site root. -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -36,8 +36,6 @@ a{color:inherit}
 .skip{position:absolute;left:-999px;top:8px;background:#000;color:#fff;padding:10px 14px;z-index:100;border-radius:8px}
 .skip:focus{left:8px}
 .wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 20px}
-.preview-flag{background:#1D1A12;color:#F3E6B8;font-size:13px;text-align:center;padding:6px 12px;letter-spacing:.02em}
-.pending{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#7A5B00;background:#FFF1C2;border:1px dashed #C9A227;border-radius:999px;padding:2px 8px;vertical-align:middle}
 /* top bar */
 .top{position:sticky;top:0;z-index:40;background:rgba(247,244,236,.94);backdrop-filter:saturate(1.2) blur(8px);border-bottom:1px solid var(--line)}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:64px}
@@ -163,8 +161,6 @@ footer a:hover{text-decoration:underline}
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="preview-flag" role="note">Preview build for Salvador's review. Not live, and nothing on this page sends data anywhere.</div>
-
 <header class="top">
   <div class="wrap">
     <a href="#top" aria-label="MapDue home"><img src="img/logo-transparent.png" alt="MapDue" width="71" height="40"></a>
@@ -186,15 +182,13 @@ footer a:hover{text-decoration:underline}
       <p class="eyebrow">Equipment · Inventory · Every property</p>
       <!-- ============ H1_VARIABLE ============
            The H1 is set in ONE place: const H1_HTML in the <script> at the bottom of this file.
-           The text below is ONLY the no-JavaScript copy. It intentionally holds the claim-safe fallback
-           ("Know what you have and where it is.") so it never needs editing; with JS on, H1_HTML replaces it
-           here and in the closing band ([data-h1-text]). Heading is PENDING Salvador's final pick.
+           The text below is the no-JavaScript copy and matches H1_HTML:
+           "Know what you have and where it is."
            ===================================== -->
       <h1 id="h1" data-h1>Know what you have <span>and where it is.</span></h1>
-      <!-- HERO PENDING: subhead is a placeholder until Salvador signs the hero.
-           v3 VALUE GATE fallback used (value clause dropped). Full v3 wording, once value tracking is verified:
-           "MapDue tracks your equipment and your inventory across every property, with counts you can trust and an accurate value for everything on hand." -->
-      <p class="sub">MapDue tracks your equipment and your inventory across every property, with counts you can trust. <span class="pending" title="Subhead placeholder pending Salvador">Hero pending</span></p>
+      <!-- VALUE GATE: value clause stays out of the subhead until value tracking is verified.
+           Full wording, once verified: "MapDue tracks your equipment and your inventory across every property, with counts you can trust and an accurate value for everything on hand." -->
+      <p class="sub">MapDue tracks your equipment and your inventory across every property, with counts you can trust.</p>
       <div class="cta-row">
         <a class="btn" href="#early-access" data-cta>Get early access</a>
         <a class="link" href="#how">See how it works</a>
@@ -360,32 +354,33 @@ footer a:hover{text-decoration:underline}
 <!-- 8. CLOSING CTA + EARLY-ACCESS FORM -->
 <section class="final" id="early-access">
   <div class="wrap">
-    <!-- Reads H1_HTML (set by script). No-JS copy = claim-safe fallback, same as the hero; do not edit here. -->
+    <!-- Reads H1_HTML (set by script). No-JS copy matches the hero; do not edit here. -->
     <h2 data-h1-text>Know what you have and where it is.</h2>
     <p class="lede">Get your first property set up with us.</p>
     <div class="after-cta"><span class="cta-note">Early access begins opening in early 2027.</span><a class="link" href="#how">See how it works</a></div>
 
     <div class="form-wrap">
       <h3 data-cta-text>Get early access</h3>
-      <p class="intro">Tell us about your sites. We review every request, and early access begins opening in early 2027. Approved teams get an invite to MapDue, and we'll set up your first property with you. Submitting this form doesn't create an account.</p>
-      <form id="ea-form" novalidate>
+      <p class="intro">Tell us about your sites. We review every request, and early access begins opening in early 2027. Approved teams get an invite to MapDue, and we'll set up your first property with you. Submitting this form opens your email app with a message to info@mapdue.com. It doesn't create an account.</p>
+      <form id="ea-form" action="mailto:info@mapdue.com?subject=MapDue%20early%20access%20request" method="post" enctype="text/plain" novalidate>
         <div class="row2">
           <div class="f"><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required><p class="err">Please enter your name.</p></div>
           <div class="f"><label for="f-company">Company</label><input id="f-company" name="company" autocomplete="organization" required><p class="err">Please enter your company.</p></div>
         </div>
         <div class="row2">
+          <div class="f"><label for="f-role">Role</label><input id="f-role" name="role" autocomplete="organization-title" required><p class="err">Please enter your role.</p></div>
+          <div class="f"><label for="f-properties">Number of properties</label>
+            <select id="f-properties" name="properties" required><option value="">Choose one</option><option>1</option><option>2–5</option><option>6+</option></select><p class="err">Please choose how many properties.</p></div>
+        </div>
+        <div class="row2">
           <div class="f"><label for="f-email">Work email</label><input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required><p class="err">Please enter a valid work email.</p></div>
           <div class="f"><label for="f-phone">Phone <span class="opt">(optional)</span></label><input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel"><p class="err">Please check the phone number.</p></div>
         </div>
-        <div class="row2">
-          <div class="f"><label for="f-sites">Number of sites</label>
-            <select id="f-sites" name="sites" required><option value="">Choose one</option><option>1</option><option>2–5</option><option>6+</option></select><p class="err">Please choose how many sites.</p></div>
-          <div class="f"><label for="f-machines">Roughly how many machines?</label>
-            <select id="f-machines" name="machines" required><option value="">Choose one</option><option>Under 25</option><option>25–100</option><option>100–500</option><option>500+</option><option>Not sure</option></select><p class="err">Please pick a rough count.</p></div>
-        </div>
+        <div class="f"><label for="f-machines">Roughly how many machines?</label>
+          <select id="f-machines" name="machines" required><option value="">Choose one</option><option>Under 25</option><option>25–100</option><option>100–500</option><option>500+</option><option>Not sure</option></select><p class="err">Please pick a rough count.</p></div>
         <button class="btn" type="submit" data-cta>Get early access</button>
         <p class="consent">By submitting, you agree that MapDue may contact you about early access by email, or by phone if you provide one. We don't send texts. See our <a href="#privacy-todo">Privacy Notice</a>. You can opt out anytime.</p>
-        <div class="ok" id="ea-ok" role="status" aria-live="polite" tabindex="-1">Thanks. We'll reach out to set up your pilot.</div>
+        <div class="ok" id="ea-ok" role="status" aria-live="polite" tabindex="-1">Your email app should open with the request filled in. If it doesn't, send the same details to info@mapdue.com.</div>
       </form>
     </div>
   </div>
@@ -417,17 +412,15 @@ footer a:hover{text-decoration:underline}
   var CTA_LABEL = "Get early access";
 
   /* H1_VARIABLE: the only place to change the hero heading (also mirrored into the closing heading).
-     PENDING Salvador's final pick. Heading A is the working pick.
-     VALUE_PENDING: "what it's worth" is not verified on main (no cost/value fields yet).
+     Locked to the claim-safe line (value clause stays out until value tracking is verified).
      Alternatives:
+       "Know what you have, where it is, <span>and what it's worth.</span>"  (Heading A, value gated)
        "Map every machine<br><span>on the property.</span>"        (previous locked H1, live teaser)
-       "Map every machine. <span>Count every part.</span>"
-       "Know what you have <span>and where it is.</span>"           (v3 VALUE GATE fallback)            */
-  var H1_HTML = "Know what you have, where it is, <span>and what it's worth.</span>";
+       "Map every machine. <span>Count every part.</span>"                                    */
+  var H1_HTML = "Know what you have <span>and where it is.</span>";
 
-  /* Contact address for the footer mailto. Preview only until forwarding is confirmed.
-     The early-access form still sends NOTHING (no mailto, no network); it only validates and shows a confirmation.
-     Later: route submissions here (or a form endpoint) once Terms + Privacy ship. */
+  /* Contact address for the footer mailto and the early-access form.
+     Confirm info@mapdue.com forwarding before a public launch. */
   var CONTACT_EMAIL = "info@mapdue.com";
 
   /* ============================= */
@@ -458,10 +451,14 @@ footer a:hover{text-decoration:underline}
     new IntersectionObserver(function (e) { formVisible = e[0].isIntersecting; syncBar(); }, { threshold: 0.15 }).observe(form);
   }
 
-  /* Early-access form: validate, then show inline confirmation. Sends nothing anywhere. */
+  /* Early-access form: validate, then open a mailto with the fields filled in. No backend. */
   var f = document.getElementById("ea-form");
   var ok = document.getElementById("ea-ok");
   var emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  function field(name) {
+    var el = f.elements.namedItem(name);
+    return el ? (el.value || "").trim() : "";
+  }
   f.addEventListener("submit", function (ev) {
     ev.preventDefault();
     var first = null;
@@ -477,10 +474,21 @@ footer a:hover{text-decoration:underline}
       if (bad && !first) first = el;
     });
     if (first) { first.focus(); return; }
-    /* TODO(launch): deliver to CONTACT_EMAIL / form endpoint once forwarding is confirmed and Terms + Privacy ship. */
+    var lines = [
+      "Name: " + field("name"),
+      "Company: " + field("company"),
+      "Role: " + field("role"),
+      "Number of properties: " + field("properties")
+    ];
+    if (field("email")) lines.push("Work email: " + field("email"));
+    if (field("phone")) lines.push("Phone: " + field("phone"));
+    if (field("machines")) lines.push("Roughly how many machines: " + field("machines"));
+    var href = "mailto:" + CONTACT_EMAIL
+      + "?subject=" + encodeURIComponent("MapDue early access request")
+      + "&body=" + encodeURIComponent(lines.join("\n"));
+    window.location.href = href;
     ok.classList.add("show");
     ok.focus();
-    f.querySelector("button[type=submit]").disabled = true;
   });
 })();
 </script>
