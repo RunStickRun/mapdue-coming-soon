@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<!-- Launch-ready root build. Do not merge to main until Salvador approves.
+<!-- Launch-ready root build. Do not merge to main until launch is approved in this chat.
      1. [done] HERO PENDING chip removed.
      2. [done] Preview banner removed.
      3. [done] Search-engine noindex tag removed.
      4. count-audit and stock-locations images are still drawn from UI code; replace with real demo-login screenshots if Graphics supplies them.
-     5. CONTACT_EMAIL is info@mapdue.com. The early-access form opens a mailto with the request filled in (no backend). Confirm info@ forwarding before going live.
+     5. CONTACT_EMAIL is info@mapdue.com. The early-access form opens a mailto with the request filled in (no backend), then shows a copy fallback if no mail app opens. Confirm info@ forwarding before going live.
      6. og-image.png at the site root is Graphics' v2 (1200x630, "Know what you have and where it is."). -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -122,8 +122,17 @@ input:focus,select:focus{border-color:var(--ink);outline:3px solid var(--gold);o
 .invalid input,.invalid select{border-color:#A1260D}
 .consent{font-size:13px;line-height:1.5;color:#4A463C}
 .consent a{text-decoration:underline}
-.ok{display:none;background:#F2F7EC;border:1px solid #B9D3A0;color:#1F3A10;border-radius:12px;padding:16px;font-weight:600}
-.ok.show{display:block}
+.btn-lite{background:#fff;color:var(--ink);border:1.5px solid var(--ink)}
+.btn-lite:hover{background:var(--paper)}
+.ea-fallback{display:none;margin-top:18px;background:#F2F7EC;border:1px solid #B9D3A0;color:#1F3A10;border-radius:12px;padding:16px}
+.ea-fallback.show{display:grid;gap:12px}
+.ea-fallback p{font-weight:600}
+.ea-fallback textarea{width:100%;min-height:180px;overflow:hidden;resize:vertical;border:1.5px solid #CFC6B2;border-radius:10px;padding:10px 12px;font:inherit;font-size:15px;line-height:1.45;background:#fff;color:var(--ink)}
+.ea-fallback textarea:focus{border-color:var(--ink);outline:3px solid var(--gold);outline-offset:1px}
+.ea-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ea-copied{font-size:13.5px;font-weight:600;color:#1F3A10;min-height:1.2em}
+.form-note{margin-top:4px;font-size:13px;line-height:1.5;color:var(--muted)}
+.form-note a{text-decoration:underline;text-underline-offset:3px;color:inherit}
 footer{padding:36px 0 120px;font-size:14px;color:var(--muted)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;justify-content:space-between}
 footer nav{display:flex;flex-wrap:wrap;gap:8px 20px}
@@ -339,7 +348,7 @@ footer a:hover{text-decoration:underline}
       <!-- VALUE_PENDING: whole Q hidden until value tracking is verified; match wording to Build's actual method.
       <details><summary>How does MapDue figure out value?</summary><p>You enter what you paid. MapDue totals the value of stock on hand, and estimates each asset's value from the cost and useful life you enter. Talk to your accountant for tax depreciation.</p></details>
       -->
-      <!-- TODO(Salvador): keep or cut. True today: floor plans are uploaded by MapDue staff, not by customers. -->
+      <!-- TODO(launch): keep or cut. True today: floor plans are uploaded by MapDue staff, not by customers. -->
       <details><summary>Can I upload a floor plan?</summary><p>Yes. Our team sets up the floor-plan image with you, and your machines are pinned right on it.</p></details>
       <!-- CS verified 11/30: RLS on every client-facing table scopes customer (portal) users to their own company. -->
       <details><summary>Is my data shared with other companies?</summary><p>No. Each company only sees its own properties, assets, inventory and tickets.</p></details>
@@ -375,8 +384,20 @@ footer a:hover{text-decoration:underline}
         <div class="f"><label for="f-machines">Roughly how many machines?</label>
           <select id="f-machines" name="machines" required><option value="">Choose one</option><option>Under 25</option><option>25–100</option><option>100–500</option><option>500+</option><option>Not sure</option></select><p class="err">Please pick a rough count.</p></div>
         <button class="btn" type="submit" data-cta>Get early access</button>
-        <div class="ok" id="ea-ok" role="status" aria-live="polite" tabindex="-1">Your email app should open with the request filled in. If it doesn't, send the same details to info@mapdue.com.</div>
+        <p class="form-note">We only use this to reply to you. <a href="/privacy">Privacy</a></p>
       </form>
+      <div class="ea-fallback" id="ea-ok" tabindex="-1">
+        <p id="ea-ok-msg" role="status" aria-live="polite">Your email app should open with your request. If it didn't, email us at info@mapdue.com</p>
+        <div class="ea-actions">
+          <button type="button" class="btn btn-sm btn-lite" id="ea-copy-address">Copy address</button>
+        </div>
+        <label for="ea-request">Your request</label>
+        <textarea id="ea-request" readonly rows="8"></textarea>
+        <div class="ea-actions">
+          <button type="button" class="btn btn-sm btn-lite" id="ea-copy-request">Copy request</button>
+          <span class="ea-copied" id="ea-copied" aria-live="polite"></span>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -388,6 +409,7 @@ footer a:hover{text-decoration:underline}
     <nav aria-label="Footer">
       <!-- Contact: info@mapdue.com (preview only until forwarding is confirmed). -->
       <a href="mailto:info@mapdue.com" id="contact-link">Contact</a>
+      <a href="/privacy">Privacy</a>
     </nav>
   </div>
 </footer>
@@ -400,7 +422,7 @@ footer a:hover{text-decoration:underline}
   /* ===== ONE-SPOT SETTINGS ===== */
 
   /* Main call-to-action label, used everywhere (top bar, hero, sections, form, sticky bar).
-     Salvador approved "Get early access" 11/30 3:19 PM. Alternative under discussion: "Sign up".
+     "Get early access" was approved 11/30 3:19 PM. Alternative under discussion: "Sign up".
      No self-serve signup exists either way: this is a request form only. */
   var CTA_LABEL = "Get early access";
 
@@ -441,16 +463,72 @@ footer a:hover{text-decoration:underline}
   }
   if ("IntersectionObserver" in window) {
     new IntersectionObserver(function (e) { heroGone = !e[0].isIntersecting; syncBar(); }).observe(hero);
-    new IntersectionObserver(function (e) { formVisible = e[0].isIntersecting; syncBar(); }, { threshold: 0.15 }).observe(form);
+    var formCard = document.querySelector(".form-wrap") || form;
+    new IntersectionObserver(function (e) { formVisible = e[0].isIntersecting; syncBar(); }, { threshold: 0 }).observe(formCard);
   }
 
-  /* Early-access form: validate, then open a mailto with the fields filled in. No backend. */
+  /* Early-access form: validate, then open a mailto with the fields filled in. No backend.
+     If no mail app is set up, an inline panel lets people copy the address and the request. */
   var f = document.getElementById("ea-form");
   var ok = document.getElementById("ea-ok");
+  var requestBox = document.getElementById("ea-request");
+  var copyAddressBtn = document.getElementById("ea-copy-address");
+  var copyRequestBtn = document.getElementById("ea-copy-request");
+  var copiedLive = document.getElementById("ea-copied");
   var emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
   function field(name) {
     var el = f.elements.namedItem(name);
     return el ? (el.value || "").trim() : "";
+  }
+  function announceCopied(btn) {
+    var label = btn.getAttribute("data-label") || btn.textContent;
+    btn.setAttribute("data-label", label);
+    btn.textContent = "Copied";
+    if (copiedLive) copiedLive.textContent = "Copied";
+    if (btn._copiedTimer) clearTimeout(btn._copiedTimer);
+    btn._copiedTimer = setTimeout(function () {
+      btn.textContent = label;
+      if (copiedLive && copiedLive.textContent === "Copied") copiedLive.textContent = "";
+    }, 2000);
+  }
+  function copyViaSelect(el) {
+    el.focus();
+    el.select();
+    if (typeof el.setSelectionRange === "function") el.setSelectionRange(0, el.value.length);
+    try { return document.execCommand("copy"); } catch (err) { return false; }
+  }
+  function copyText(text, btn, sourceEl) {
+    function fallback() {
+      var el = sourceEl;
+      var temp = null;
+      if (!el) {
+        temp = document.createElement("textarea");
+        temp.value = text;
+        temp.setAttribute("readonly", "");
+        temp.style.position = "fixed";
+        temp.style.left = "-9999px";
+        document.body.appendChild(temp);
+        el = temp;
+      }
+      var copied = copyViaSelect(el);
+      if (temp) document.body.removeChild(temp);
+      if (copied) announceCopied(btn);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { announceCopied(btn); }).catch(fallback);
+    } else {
+      fallback();
+    }
+  }
+  if (copyAddressBtn) {
+    copyAddressBtn.addEventListener("click", function () {
+      copyText(CONTACT_EMAIL, copyAddressBtn);
+    });
+  }
+  if (copyRequestBtn) {
+    copyRequestBtn.addEventListener("click", function () {
+      copyText(requestBox ? requestBox.value : "", copyRequestBtn, requestBox);
+    });
   }
   f.addEventListener("submit", function (ev) {
     ev.preventDefault();
@@ -467,6 +545,7 @@ footer a:hover{text-decoration:underline}
       if (bad && !first) first = el;
     });
     if (first) { first.focus(); return; }
+    var subject = "MapDue early access request";
     var lines = [
       "Name: " + field("name"),
       "Company: " + field("company"),
@@ -476,11 +555,23 @@ footer a:hover{text-decoration:underline}
     if (field("email")) lines.push("Work email: " + field("email"));
     if (field("phone")) lines.push("Phone: " + field("phone"));
     if (field("machines")) lines.push("Roughly how many machines: " + field("machines"));
+    var body = lines.join("\n");
+    var requestText = "Subject: " + subject + "\n\n" + body;
+    if (requestBox) requestBox.value = requestText;
     var href = "mailto:" + CONTACT_EMAIL
-      + "?subject=" + encodeURIComponent("MapDue early access request")
-      + "&body=" + encodeURIComponent(lines.join("\n"));
+      + "?subject=" + encodeURIComponent(subject)
+      + "&body=" + encodeURIComponent(body);
     window.location.href = href;
     ok.classList.add("show");
+    if (requestBox) {
+      var borders = 0;
+      if (window.getComputedStyle) {
+        var cs = window.getComputedStyle(requestBox);
+        borders = (parseFloat(cs.borderTopWidth) || 0) + (parseFloat(cs.borderBottomWidth) || 0);
+      }
+      requestBox.style.height = "0px";
+      requestBox.style.height = (requestBox.scrollHeight + borders) + "px";
+    }
     ok.focus();
   });
 })();
