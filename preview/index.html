@@ -6,7 +6,7 @@
      2. [done] Preview banner removed.
      3. Remove <meta name="robots" content="noindex,nofollow"> before a public launch.
      4. Swap placeholders: replace count-audit and stock-locations images (drawn from UI code) with real demo-login screenshots.
-     5. CONTACT_EMAIL is info@mapdue.com. The early-access form opens a mailto with the request filled in (no backend). Link real Terms and Privacy pages. Confirm info@ forwarding before going live.
+     5. CONTACT_EMAIL is info@mapdue.com. The early-access form opens a mailto with the request filled in (no backend). Confirm info@ forwarding before going live.
      6. Move og-image.png to the site root. -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -193,7 +193,7 @@ footer a:hover{text-decoration:underline}
         <a class="btn" href="#early-access" data-cta>Get early access</a>
         <a class="link" href="#how">See how it works</a>
       </div>
-      <p class="fine">Early access begins opening in early 2027. Founding-customer pilot: we set up your first property with you.</p>
+      <p class="fine">Early access begins opening in early 2027. We set up your first property with you.</p>
     </div>
     <div class="hero-visual">
       <!-- Demo-property images from Graphics (fictional "Fieldline Co."), 16:10, ~2x for their display size.
@@ -335,8 +335,7 @@ footer a:hover{text-decoration:underline}
   <div class="wrap">
     <h2>Questions</h2>
     <div class="faq">
-      <!-- TODO(Salvador): 30-day pilot length pending. -->
-      <details><summary>What does MapDue cost?</summary><p>Founding customers start with a free 30-day pilot and get a founding discount after that. Public pricing and self-serve sign-up are coming.</p></details>
+      <details><summary>What does MapDue cost?</summary><p>Pricing is shared during early access.</p></details>
       <details><summary>What do I get today?</summary><p>Early access begins opening in early 2027. Once we approve your request, you get an invite to MapDue, help setting up your first property, and the features listed above.</p></details>
       <details><summary>Are equipment and inventory the same thing in MapDue?</summary><p>No. Equipment and machines are assets, each with its own record and spot on the map. Parts and supplies are inventory you count by property and location. They live side by side and are never mixed in one list.</p></details>
       <details><summary>Can I use it for more than one property?</summary><p>Yes. Each property has its own tab, its own map and its own stock list.</p></details>
@@ -379,7 +378,6 @@ footer a:hover{text-decoration:underline}
         <div class="f"><label for="f-machines">Roughly how many machines?</label>
           <select id="f-machines" name="machines" required><option value="">Choose one</option><option>Under 25</option><option>25–100</option><option>100–500</option><option>500+</option><option>Not sure</option></select><p class="err">Please pick a rough count.</p></div>
         <button class="btn" type="submit" data-cta>Get early access</button>
-        <p class="consent">By submitting, you agree that MapDue may contact you about early access by email, or by phone if you provide one. We don't send texts. See our <a href="#privacy-todo">Privacy Notice</a>. You can opt out anytime.</p>
         <div class="ok" id="ea-ok" role="status" aria-live="polite" tabindex="-1">Your email app should open with the request filled in. If it doesn't, send the same details to info@mapdue.com.</div>
       </form>
     </div>
@@ -393,8 +391,6 @@ footer a:hover{text-decoration:underline}
     <nav aria-label="Footer">
       <!-- Contact: info@mapdue.com (preview only until forwarding is confirmed). -->
       <a href="mailto:info@mapdue.com" id="contact-link">Contact</a>
-      <a href="#terms-todo">Terms</a><!-- TODO(Docs): Terms page required before the form goes live (Gate 5) -->
-      <a href="#privacy-todo" id="privacy-todo">Privacy</a><!-- TODO(Docs): Privacy Notice page required before the form goes live (Gate 5) -->
     </nav>
   </div>
 </footer>
