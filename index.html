@@ -116,6 +116,7 @@ form{margin-top:18px;display:grid;gap:14px}
 label{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
 label .opt{font-weight:400;color:var(--muted)}
 input,select{width:100%;min-height:48px;border:1.5px solid #CFC6B2;border-radius:10px;padding:10px 12px;font:inherit;font-size:16px;background:#fff;color:var(--ink)}
+#f-heard-other-wrap input{min-height:40px;max-width:100%;font-size:15px}
 input:focus,select:focus{border-color:var(--ink);outline:3px solid var(--gold);outline-offset:1px}
 .err{color:#A1260D;font-size:13.5px;margin-top:4px;display:none}
 .invalid .err{display:block}
@@ -388,6 +389,21 @@ footer a:hover{text-decoration:underline}
         </div>
         <div class="f"><label for="f-machines">Roughly how many machines?</label>
           <select id="f-machines" name="machines" required><option value="">Choose one</option><option>Under 25</option><option>25–100</option><option>100–500</option><option>500+</option><option>Not sure</option></select><p class="err">Please pick a rough count.</p></div>
+        <div class="f">
+          <label for="f-heard">How did you hear about us? <span class="opt">(optional)</span></label>
+          <select id="f-heard" name="heard">
+            <option value="">Choose one</option>
+            <option>Search</option>
+            <option>Social media</option>
+            <option>Referral or word of mouth</option>
+            <option>Event</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="f" id="f-heard-other-wrap" hidden>
+          <label for="f-heard-other">Please tell us how</label>
+          <input id="f-heard-other" name="heard_other" maxlength="200" autocomplete="off">
+        </div>
         <button class="btn" type="submit" data-cta>Get early access</button>
         <p class="form-note">We only use this to reply to you. <a href="/privacy">Privacy</a></p>
       </form>
@@ -535,6 +551,19 @@ footer a:hover{text-decoration:underline}
       copyText(requestBox ? requestBox.value : "", copyRequestBtn, requestBox);
     });
   }
+  var heardSelect = document.getElementById("f-heard");
+  var heardOtherWrap = document.getElementById("f-heard-other-wrap");
+  var heardOther = document.getElementById("f-heard-other");
+  function syncHeardOther() {
+    var show = heardSelect && heardSelect.value === "Other";
+    if (heardOtherWrap) heardOtherWrap.hidden = !show;
+    if (heardOther) {
+      heardOther.disabled = !show;
+      if (!show) heardOther.value = "";
+    }
+  }
+  if (heardSelect) heardSelect.addEventListener("change", syncHeardOther);
+  syncHeardOther();
   f.addEventListener("submit", function (ev) {
     ev.preventDefault();
     var first = null;
@@ -560,6 +589,12 @@ footer a:hover{text-decoration:underline}
     if (field("email")) lines.push("Work email: " + field("email"));
     if (field("phone")) lines.push("Phone: " + field("phone"));
     if (field("machines")) lines.push("Roughly how many machines: " + field("machines"));
+    var heard = field("heard");
+    if (heard) {
+      var heardValue = heard;
+      if (heard === "Other" && field("heard_other")) heardValue = "Other: " + field("heard_other");
+      lines.push("Heard about us: " + heardValue);
+    }
     var body = lines.join("\n");
     var requestText = "Subject: " + subject + "\n\n" + body;
     if (requestBox) requestBox.value = requestText;
