@@ -85,6 +85,7 @@ h2{font-size:clamp(28px,4.6vw,42px);line-height:1.12;letter-spacing:-.02em;font-
 .group{margin-top:40px}
 .group h3{font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-dk);margin-bottom:14px}
 .cards{display:grid;gap:16px;grid-template-columns:1fr}
+.teasers{display:grid;gap:16px;grid-template-columns:1fr;margin-top:24px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;display:flex;flex-direction:column;gap:10px}
 .card h4{font-size:18px}
 .card p{color:var(--ink2);font-size:16px}
@@ -155,6 +156,7 @@ footer a:hover{text-decoration:underline}
   .sticky{display:none}
   footer{padding-bottom:40px}
   .bul{grid-template-columns:repeat(2,1fr)}
+  .teasers{grid-template-columns:repeat(2,1fr)}
 }
 @media (min-width:1024px){
   .hero{padding:64px 0 40px}
@@ -211,7 +213,7 @@ footer a:hover{text-decoration:underline}
       <!-- Demo-property images from Graphics (fictional "Fieldline Co."), 16:10, ~2x for their display size.
            count-audit and stock-locations images are drawn from UI code; replace with real demo-login screenshots before launch. -->
       <figure class="shot">
-        <img src="img/card-site-map-demo.png" width="980" height="612" alt="MapDue site map of a demo yard with equipment pins, type filters and one pin card open" fetchpriority="high">
+        <img src="img/card-site-map-demo.png" width="1960" height="1224" alt="MapDue site map of Fieldline Co. Ridge Yard with equipment pins, type filters, and the Standby generator pin card open" fetchpriority="high">
         <figcaption>Demo property: Fieldline Co., Ridge Yard</figcaption>
       </figure>
       <div class="mascot" aria-hidden="true">
@@ -264,17 +266,17 @@ footer a:hover{text-decoration:underline}
           <h4>Asset profiles</h4>
           <!-- CLAIM: v3 clause "admins can see a change history" cut — history shows only on MapDue staff screens today (portal passes canViewHistory={false}). -->
           <p>One record per machine or piece of equipment. Edits are deliberate: Edit, then Save.</p>
-          <div class="thumb"><img src="img/card-asset-header-demo.png" width="612" height="382" decoding="async" alt="MapDue asset profile for a demo machine"></div>
+          <div class="thumb"><img src="img/card-asset-header-demo.png" width="1224" height="764" decoding="async" alt="Fieldline Co. asset profile for Standby generator, Model DG-40, Engine, Area Yard, Status Active, pinned on the Ridge Yard map, with a recent note"></div>
         </article>
         <article class="card">
           <h4>Site map with pins and filters</h4>
           <p>See where each machine lives on the property and filter to the one you need.</p>
-          <div class="thumb"><img src="img/card-site-map-demo.png" width="980" height="612" decoding="async" alt="MapDue site map with pins and type filters on a demo property"></div>
+          <div class="thumb"><img src="img/card-site-map-demo.png" width="1960" height="1224" decoding="async" alt="MapDue site map of Ridge Yard with equipment pins and type filters for All types, Heavy machinery, Engine, and Water heater"></div>
         </article>
         <article class="card">
           <h4>Property tabs</h4>
           <p>Run more than one site and switch between them.</p>
-          <div class="thumb"><img src="img/card-property-tabs-demo.png" width="612" height="382" decoding="async" alt="MapDue property tabs switching between demo sites"></div>
+          <div class="thumb"><img src="img/card-property-tabs-demo.png" width="1224" height="764" decoding="async" alt="Fieldline Co. property tabs with Ridge Yard active and Coast Yard beside it, showing Ridge Yard equipment count, stock count, mini site map, and Ridge Yard stock list"></div>
         </article>
       </div>
     </div>
@@ -286,17 +288,17 @@ footer a:hover{text-decoration:underline}
         <article class="card">
           <h4>Stock by property</h4>
           <p>Every site keeps its own stock list, so you know what's on hand where.</p>
-          <div class="thumb"><img src="img/card-stock-list-demo.png" width="612" height="382" decoding="async" alt="MapDue stock list for a demo property"></div>
+          <div class="thumb"><img src="img/card-stock-list-demo.png" width="1224" height="764" decoding="async" alt="Ridge Yard stock list for Fieldline Co. with item, location, quantity, and updated date"></div>
         </article>
         <article class="card">
           <h4>Count audits with history</h4>
           <p>Run a count, finish it, and it's locked. Approvals record who signed off and when, and past counts stay on file.</p>
-          <div class="thumb"><img src="img/card-count-audit-demo.png" width="612" height="382" decoding="async" alt="MapDue count audit with approval history on a demo property"></div>
+          <div class="thumb"><img src="img/card-count-audit-demo.png" width="1224" height="764" decoding="async" alt="Ridge Yard count sessions with locked approvals by J. Hale and M. Cho and the approval timestamp on file"></div>
         </article>
         <article class="card">
           <h4>Locations inside a property</h4>
           <p>Organize stock by bin or floor area so your team knows where to look.</p>
-          <div class="thumb"><img src="img/card-stock-locations-demo.png" width="612" height="382" decoding="async" alt="MapDue stock organized by bin and floor area on a demo property"></div>
+          <div class="thumb"><img src="img/card-stock-locations-demo.png" width="1224" height="764" decoding="async" alt="Hydraulic fluid on Ridge Yard counted separately in Shop / Bay, Warehouse Bin A3, Yard Floor area B, and Shop / Bay Bin C1"></div>
         </article>
       </div>
     </div>
@@ -312,16 +314,33 @@ footer a:hover{text-decoration:underline}
         <article class="card">
           <h4>Tickets on their own page</h4>
           <p>Every work request gets an ID and moves through a list you can filter.</p>
-          <div class="thumb"><img src="img/card-tickets-toolbar-demo.png" width="612" height="382" decoding="async" alt="MapDue tickets list with filters on a demo property"></div>
+          <div class="thumb"><img src="img/card-tickets-toolbar-demo.png" width="1224" height="764" decoding="async" alt="Fieldline Co. tickets page for Ridge Yard with IDs TKT-104, TKT-103, TKT-102, and TKT-101, machine and area labels, and Open, In progress, and Closed status badges"></div>
         </article>
         <article class="card">
           <h4>Team invites</h4>
           <p>Bring your people in by invite.</p>
-          <div class="thumb"><img src="img/card-invites-demo.png" width="612" height="382" decoding="async" alt="MapDue team invite panel for a demo company"></div>
+          <div class="thumb"><img src="img/card-invites-demo.png" width="1224" height="764" decoding="async" alt="Fieldline Co. team invite panel listing Alex Rivera as Owner and Sam Okonkwo and Jordan Lee as Members, with a Send invite form"></div>
         </article>
       </div>
     </div>
     <div class="after-cta"><a class="btn" href="#early-access" data-cta>Get early access</a><span class="cta-note">Opening in early 2027</span></div>
+  </div>
+</section>
+
+<!-- 4b. A CLOSER LOOK: approved live concepts only -->
+<section class="band alt" id="closer-look">
+  <div class="wrap">
+    <h2>A closer look</h2>
+    <div class="teasers">
+      <article class="card">
+        <div class="thumb"><img src="img/teaser-map-pins.png" width="2160" height="1350" decoding="async" alt="Zoomed Ridge Yard site map with warm gold equipment pins for Standby generator, Heater, Compressor, and Forklift"></div>
+        <p>Every dot is a machine. Filter by type, tap a pin, and open its record without walking the lot.</p>
+      </article>
+      <article class="card">
+        <div class="thumb"><img src="img/teaser-separate-lists.png" width="2160" height="1350" decoding="async" alt="Split view of the Standby generator asset record beside a locked Hydraulic fluid count for bins and floor areas on Ridge Yard"></div>
+        <p>Equipment and inventory sit side by side—never tangled in the same spreadsheet.</p>
+      </article>
+    </div>
   </div>
 </section>
 
