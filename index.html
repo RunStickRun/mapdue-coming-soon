@@ -24,14 +24,17 @@
 <header>
   <nav aria-label="Primary">
     <a href="/" aria-label="MapDue home"><img src="/final-assets/mapdue-lockup-dark.png" width="1120" height="288" alt="MapDue"/></a>
-    <div class="nav-links">
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="nav-links" id="site-menu">
       <a href="/" aria-current="page">Home</a>
       <a href="/maps">Maps</a>
       <a href="/mobile">Mobile</a>
       <a href="/capabilities">Capabilities</a>
       <a href="/about">About</a>
-      <a class="nav-btn" href="#early-access" data-open-form>Early Access</a>
     </div>
+    <a class="nav-btn" href="#early-access" data-open-form><span class="cta-desk">Early Access</span><span class="cta-mob">Get early access</span></a>
   </nav>
 </header>
 <main id="main">
@@ -146,14 +149,16 @@
     </div>
   </section>
 
+<p class="next-handoff"><a href="/maps">Explore Live Site Maps →</a></p>
+
 <footer id="early-access">
     <h2>Welcome 2027 with a clearer map.</h2>
     <p class="sub">Early access opens in 2027. Request a spot and we will reach out when your spot opens.</p>
     <p class="early-access-note">A limited group of approved founding teams start free on all core features during Early Access and lock in founding pricing when paid plans launch. No credit card required and no automatic billing.</p>
-    <div id="early-access-form" class="early-access-details">
+    <div id="early-access-form" class="early-access-details" hidden>
     <div class="form-wrap">
       <h3 data-cta-text>Get early access</h3>
-      <p class="intro">Tell us about your sites. We review every request, and early access begins opening in early 2027. Approved teams get an invite to MapDue, and we'll set up your first property with you. Submitting this form opens your email app with a message to info@mapdue.com. It doesn't create an account.</p>
+      <p class="intro">Tell us about your sites. We review every request, and Early access opens in 2027. Approved teams get an invite to MapDue, and we'll set up your first property with you. Submitting this form opens your email app with a message to info@mapdue.com. It doesn't create an account.</p>
       <form id="ea-form" action="mailto:info@mapdue.com?subject=MapDue%20early%20access%20request" method="post" enctype="text/plain" novalidate>
         <div class="row2">
           <div class="f"><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required><p class="err">Please enter your name.</p></div>

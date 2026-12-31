@@ -24,14 +24,17 @@
 <header>
   <nav aria-label="Primary">
     <a href="/" aria-label="MapDue home"><img src="/final-assets/mapdue-lockup-dark.png" width="1120" height="288" alt="MapDue"/></a>
-    <div class="nav-links">
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="nav-links" id="site-menu">
       <a href="/">Home</a>
       <a href="/maps">Maps</a>
       <a href="/mobile">Mobile</a>
       <a href="/capabilities">Capabilities</a>
       <a href="/about">About</a>
-      <a class="nav-btn" href="/#early-access" data-open-form>Early Access</a>
     </div>
+    <a class="nav-btn" href="/#early-access" data-open-form><span class="cta-desk">Early Access</span><span class="cta-mob">Get early access</span></a>
   </nav>
 </header>
 <main id="main">
@@ -54,5 +57,6 @@
   <img src="/final-assets/mapdue-lockup-dark.png" width="1120" height="288" loading="lazy" decoding="async" alt="MapDue"/>
   <span><a id="contact-link" href="mailto:info@mapdue.com">info@mapdue.com</a> · <a href="/privacy">Privacy</a> · Early access opens in 2027 · © 2027 MapDue</span>
 </div>
+<script src="/site.js"></script>
 </body>
 </html>

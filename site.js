@@ -132,7 +132,9 @@
 
   var details = document.getElementById("early-access-form");
   function openEarlyAccess(email, focusForm) {
+    if (!details) return;
     details.hidden = false;
+    document.querySelectorAll(".email-start").forEach(function (start) { start.hidden = true; });
     if (typeof email === "string" && email) {
       document.getElementById("f-email").value = email;
       var emailInput = document.getElementById("f-email");
@@ -164,4 +166,25 @@
     link.addEventListener("click", function () { openEarlyAccess("", false); });
   });
   if (window.location.hash === "#early-access") openEarlyAccess("", false);
+})();
+
+(function () {
+  var toggle = document.querySelector(".nav-toggle");
+  var menu = document.getElementById("site-menu");
+  if (!toggle || !menu) return;
+  function setOpen(open) {
+    toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    menu.classList.toggle("is-open", open);
+    document.body.classList.toggle("nav-open", open);
+  }
+  toggle.addEventListener("click", function () {
+    setOpen(toggle.getAttribute("aria-expanded") !== "true");
+  });
+  menu.querySelectorAll("a").forEach(function (link) {
+    link.addEventListener("click", function () { setOpen(false); });
+  });
+  document.addEventListener("keydown", function (ev) {
+    if (ev.key === "Escape") setOpen(false);
+  });
 })();
