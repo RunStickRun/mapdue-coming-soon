@@ -131,41 +131,7 @@
   });
 
   var details = document.getElementById("early-access-form");
-  function openEarlyAccess(email, focusForm) {
-    if (!details) return;
-    details.hidden = false;
-    document.querySelectorAll(".email-start").forEach(function (start) { start.hidden = true; });
-    if (typeof email === "string" && email) {
-      document.getElementById("f-email").value = email;
-      var emailInput = document.getElementById("f-email");
-      emailInput.closest(".f").classList.remove("invalid");
-      emailInput.setAttribute("aria-invalid", "false");
-    }
-    if (focusForm) {
-      details.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
-      var fields = Array.prototype.slice.call(f.querySelectorAll("input,select"));
-      var next = fields.find(function (el) { return el.required && !el.value.trim(); }) || f.querySelector('[name="email"]');
-      next.focus({ preventScroll: true });
-    }
-  }
-  document.querySelectorAll(".email-start").forEach(function (start) {
-    start.addEventListener("submit", function (ev) {
-      ev.preventDefault();
-      var input = start.querySelector("input");
-      input.setCustomValidity("");
-      if (!emailRe.test(input.value.trim())) {
-        input.setCustomValidity("Please enter a valid work email.");
-        input.reportValidity();
-        return;
-      }
-      openEarlyAccess(input.value.trim(), true);
-    });
-    start.querySelector("input").addEventListener("input", function () { this.setCustomValidity(""); });
-  });
-  document.querySelectorAll("[data-open-form]").forEach(function (link) {
-    link.addEventListener("click", function () { openEarlyAccess("", false); });
-  });
-  if (window.location.hash === "#early-access") openEarlyAccess("", false);
+  if (details) details.hidden = false;
 })();
 
 (function () {
@@ -186,5 +152,35 @@
   });
   document.addEventListener("keydown", function (ev) {
     if (ev.key === "Escape") setOpen(false);
+  });
+})();
+
+(function () {
+  document.addEventListener("click", function (ev) {
+    var link = ev.target.closest("a[href]");
+    if (!link) return;
+    var menu = document.getElementById("site-menu");
+    var toggle = document.querySelector(".nav-toggle");
+    if (menu && menu.classList.contains("is-open")) {
+      menu.classList.remove("is-open");
+      document.body.classList.remove("nav-open");
+      if (toggle) {
+        toggle.setAttribute("aria-expanded", "false");
+        toggle.setAttribute("aria-label", "Open menu");
+      }
+    }
+    if (ev.defaultPrevented || ev.button !== 0 || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
+    var url = new URL(link.href, window.location.href);
+    if (url.origin !== window.location.origin || !url.hash) return;
+    var normalize = function (p) { return p.replace(/\/index\.html$/, "/"); };
+    if (normalize(url.pathname) !== normalize(window.location.pathname)) return;
+    var target = document.getElementById(decodeURIComponent(url.hash.slice(1)));
+    if (!target) return;
+    ev.preventDefault();
+    if (window.location.hash !== url.hash) history.pushState(null, "", url.pathname + url.search + url.hash);
+    target.scrollIntoView({
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+      block: "start"
+    });
   });
 })();
