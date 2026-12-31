@@ -5,1053 +5,49 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>MapDue — Your yard, your gear, and every bin. Alive on one map.</title>
 <meta name="description" content="MapDue turns your buildings, yards, walk-in storage containers, and equipment into one living site map that crews can actually use on desktop and right on the floor.">
-<link rel="icon" href="logo.png" type="image/png">
+<link rel="canonical" href="https://mapdue.com/">
+<link rel="icon" href="/logo.png" type="image/png">
 <meta property="og:title" content="MapDue — Your yard, your gear, and every bin.">
 <meta property="og:description" content="Your yard, your gear, and every bin. Alive on one map.">
-<meta property="og:image" content="https://mapdue.com/og-image.png">
+<meta property="og:image" content="https://mapdue.com/final-assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://mapdue.com/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://mapdue.com/og-image.png">
-<!-- No third-party scripts, fonts, analytics or cookies. Inter is self-hosted (OFL, see fonts/). -->
-<style>
-img { height: auto; max-width: 100%; }
-nav img, .foot-bar img { width: auto; }
-* { box-sizing: border-box; margin: 0; padding: 0; }
-html { background: #0E0E0E; }
-body {
-  width: 1440px;
-  max-width: 100%;
-  margin: 0 auto;
-  background: #0E0E0E;
-  color: #FAF9F4;
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  -webkit-font-smoothing: antialiased;
-}
-
-@keyframes pulseSoft {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(201,162,39,0.5); }
-  50% { box-shadow: 0 0 0 8px rgba(201,162,39,0); }
-}
-.live-dot {
-  width: 7px; height: 7px; border-radius: 50%; background: #C9A227;
-  animation: pulseSoft 2.2s ease-in-out infinite;
-}
-
-nav {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 28px 80px;
-  border-bottom: 1px solid rgba(255,255,255,0.08);
-}
-nav img { height: 34px; display: block; }
-.nav-links { display: flex; gap: 36px; align-items: center; font-size: 14px; font-weight: 500; color: #B8B2A6; }
-.nav-btn {
-  background: #C9A227;
-  color: #0E0E0E;
-  padding: 10px 20px;
-  border-radius: 10px;
-  font-weight: 700;
-  font-size: 13.5px;
-}
-
-/* SPLIT DARK PHOTO HERO WITH REAL MAPDUE LIVE MAP UI */
-.split-hero {
-  display: grid;
-  grid-template-columns: 0.92fr 1.08fr;
-  min-height: 700px;
-  border-bottom: 1px solid rgba(255,255,255,0.08);
-  background: radial-gradient(circle at 18% 20%, rgba(201,162,39,0.11) 0%, rgba(14,14,14,0) 58%), #0E0E0E;
-}
-.sh-left {
-  padding: 84px 52px 84px 80px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-}
-.eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  width: fit-content;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.13em;
-  text-transform: uppercase;
-  color: #F3D98B;
-  border: 1px solid rgba(201,162,39,0.42);
-  background: rgba(201,162,39,0.09);
-  padding: 7px 16px;
-  border-radius: 999px;
-  margin-bottom: 28px;
-}
-h1 {
-  font-size: 56px;
-  line-height: 1.06;
-  letter-spacing: -0.032em;
-  font-weight: 800;
-  margin-bottom: 22px;
-}
-h1 span { color: #C9A227; }
-.sh-sub {
-  font-size: 18px;
-  line-height: 1.6;
-  color: #B8B2A6;
-  max-width: 490px;
-  margin-bottom: 34px;
-}
-.form-dark {
-  display: flex;
-  gap: 10px;
-  max-width: 470px;
-}
-.f-inp {
-  flex: 1;
-  background: #171716;
-  border: 1px solid #35332E;
-  border-radius: 11px;
-  padding: 14px 16px;
-  font-size: 14.5px;
-  color: #9A9488;
-}
-.f-btn {
-  background: #C2511B;
-  color: #FAF9F4;
-  border-radius: 11px;
-  padding: 14px 22px;
-  font-size: 14.5px;
-  font-weight: 600;
-}
-.privacy {
-  margin-top: 14px;
-  font-size: 12.5px;
-  color: #8E887C;
-}
-
-.sh-right {
-  position: relative;
-  overflow: hidden;
-  border-left: 1px solid rgba(255,255,255,0.08);
-}
-.sh-right img.photo {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 48%;
-  filter: brightness(0.76);
-  display: block;
-}
-.sh-right .scrim {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, rgba(14,14,14,0.18) 0%, rgba(14,14,14,0.68) 100%);
-}
-.real-app-card {
-  position: absolute;
-  left: 32px;
-  right: 32px;
-  bottom: 32px;
-  background: #141413;
-  border: 1.5px solid rgba(201,162,39,0.65);
-  border-radius: 18px;
-  overflow: hidden;
-  box-shadow: 0 34px 76px rgba(0,0,0,0.75);
-}
-.ra-bar {
-  background: #161615;
-  padding: 11px 16px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border-bottom: 1px solid #2A2925;
-  font-size: 12px;
-}
-.ra-bar .left { display: flex; align-items: center; gap: 10px; color: #CFC9B8; font-weight: 600; }
-.ra-dots { display: flex; gap: 6px; }
-.ra-dots span { width: 8px; height: 8px; border-radius: 50%; background: #3A3833; }
-.ra-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  font-size: 11px;
-  font-weight: 700;
-  color: #F3D98B;
-  background: rgba(201,162,39,0.14);
-  border: 1px solid rgba(201,162,39,0.38);
-  padding: 4px 10px;
-  border-radius: 999px;
-}
-.ra-img-wrap {
-  position: relative;
-  background: #E8EEF5;
-}
-.ra-img-wrap img {
-  width: 100%;
-  display: block;
-}
-/* Subtle floating live route status chip anchored cleanly on bottom-left of real map */
-.route-chip {
-  position: absolute;
-  left: 14px;
-  bottom: 14px;
-  background: rgba(14,14,14,0.92);
-  border: 1px solid rgba(201,162,39,0.65);
-  border-radius: 11px;
-  padding: 9px 13px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  box-shadow: 0 12px 28px rgba(0,0,0,0.35);
-}
-.rc-num {
-  width: 22px; height: 22px; border-radius: 50%;
-  background: #C9A227; color: #0E0E0E;
-  font-size: 11px; font-weight: 800;
-  display: inline-flex; align-items: center; justify-content: center;
-}
-.rc-text strong { display: block; font-size: 11.5px; color: #FAF9F4; }
-.rc-text span { font-size: 10.5px; color: #B8B2A6; }
-
-/* ALIVE MOBILE COMPANION BAND */
-.mobile-band {
-  padding: 100px 80px;
-  background: #121211;
-  border-bottom: 1px solid rgba(255,255,255,0.08);
-}
-.mb-grid {
-  display: grid;
-  grid-template-columns: 0.95fr 1.05fr;
-  gap: 64px;
-  align-items: center;
-}
-.kicker {
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.11em;
-  text-transform: uppercase;
-  color: #C9A227;
-  margin-bottom: 12px;
-}
-h2 {
-  font-size: 40px;
-  line-height: 1.12;
-  letter-spacing: -0.028em;
-  font-weight: 800;
-  margin-bottom: 18px;
-}
-.mb-copy p {
-  font-size: 17px;
-  line-height: 1.65;
-  color: #B8B2A6;
-  margin-bottom: 30px;
-}
-.live-steps {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-.ls-row {
-  background: #191918;
-  border: 1px solid #2B2A26;
-  border-radius: 13px;
-  padding: 14px 18px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-.ls-row.active {
-  border-color: rgba(201,162,39,0.6);
-  background: rgba(201,162,39,0.07);
-}
-.ls-row strong { display: block; font-size: 14.5px; color: #FAF9F4; margin-bottom: 2px; }
-.ls-row span { font-size: 12.5px; color: #9E988B; }
-.st-green { background: rgba(47,125,78,0.2); color: #7EE0A3; border: 1px solid rgba(47,125,78,0.45); padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; }
-.st-amber { background: rgba(201,162,39,0.18); color: #F5DE98; border: 1px solid rgba(201,162,39,0.45); padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; }
-
-.mb-visual {
-  position: relative;
-  border-radius: 22px;
-  overflow: hidden;
-  border: 1px solid #2C2B27;
-  height: 490px;
-  background: #0E0E0E;
-}
-.mb-visual img.bg {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  filter: brightness(0.45) contrast(1.06);
-}
-.mb-phones {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 26px;
-}
-.ph {
-  width: 204px;
-  border-radius: 28px;
-  overflow: hidden;
-  border: 5px solid #0E0E0E;
-  box-shadow: 0 28px 60px rgba(0,0,0,0.75);
-}
-.ph.hi { border-color: #C9A227; transform: translateY(-10px); }
-.ph img { width: 100%; display: block; }
-
-/* 6 SHARP CAPABILITIES */
-.caps {
-  padding: 96px 80px;
-  background: #0E0E0E;
-}
-.caps-sub {
-  font-size: 17px;
-  color: #A8A296;
-  max-width: 620px;
-  line-height: 1.6;
-  margin-bottom: 52px;
-}
-.cap-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
-}
-.cap-card {
-  background: #151514;
-  border: 1px solid #262522;
-  border-top: 2px solid rgba(201,162,39,0.75);
-  border-radius: 16px;
-  padding: 32px 30px;
-}
-.cap-num { font-size: 12px; font-weight: 700; color: #C9A227; margin-bottom: 14px; letter-spacing: 0.08em; }
-.cap-card h3 { font-size: 19px; font-weight: 700; color: #FAF9F4; margin-bottom: 10px; }
-.cap-card p { font-size: 15px; line-height: 1.6; color: #A8A296; }
-
-/* WARM PAPER ABOUT CONTRAST BREAK */
-.about-paper {
-  padding: 92px 80px;
-  background: #F5F4ED;
-  color: #1B1B19;
-}
-.ap-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 64px;
-  align-items: center;
-}
-.ap-photo {
-  border-radius: 20px;
-  overflow: hidden;
-  height: 390px;
-  border: 1px solid #DFDCD0;
-}
-.ap-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.ap-copy .kicker { color: #C2511B; }
-.ap-copy h2 { color: #0E0E0E; }
-.ap-copy p { font-size: 17px; line-height: 1.7; color: #3D3A34; }
-
-/* OBSIDIAN WAITLIST FOOTER */
-footer {
-  background: #0E0E0E;
-  padding: 84px 80px 44px;
-  text-align: center;
-  border-top: 1px solid #242320;
-}
-footer h2 { margin-bottom: 12px; }
-footer p.sub { font-size: 16.5px; color: #B8B2A6; margin-bottom: 30px; }
-.foot-bar {
-  margin-top: 72px;
-  padding-top: 28px;
-  border-top: 1px solid #242320;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-size: 13px;
-  color: #8E887C;
-}
-.foot-bar img { height: 26px; }
-
-/* === LIVE SEAMLESS-LOOP HERO MOTION === */
-@keyframes fadeUp {
-  0% { opacity: 0; transform: translateY(16px); }
-  100% { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes kenBurns {
-  0% { transform: scale(1.0) translate(0, 0); animation-timing-function: ease-in-out; }
-  50% { transform: scale(1.06) translate(-10px, -6px); animation-timing-function: ease-in-out; }
-  100% { transform: scale(1.0) translate(0, 0); }
-}
-@keyframes aPin1 {
-  0% { opacity: 1; transform: scale(1); }
-  54% { opacity: 1; transform: scale(1); }
-  54.01% { opacity: 0; transform: scale(0.72); }
-  95% { opacity: 0; transform: scale(0.72); }
-  95.01% { opacity: 1; transform: scale(1); }
-  100% { opacity: 1; transform: scale(1); }
-}
-@keyframes aRing1 {
-  0% { opacity: 0; transform: scale(0.85); }
-  0% { opacity: 0; transform: scale(0.85); animation-timing-function: ease-out; }
-  1% { opacity: 0.85; transform: scale(0.95); animation-timing-function: ease-out; }
-  8.5% { opacity: 0; transform: scale(1.40); }
-  9% { opacity: 0; transform: scale(0.85); }
-  32% { opacity: 0; transform: scale(0.85); animation-timing-function: ease-out; }
-  33% { opacity: 0.65; transform: scale(0.95); animation-timing-function: ease-out; }
-  40.5% { opacity: 0; transform: scale(1.40); }
-  41% { opacity: 0; transform: scale(0.85); }
-  100% { opacity: 0; transform: scale(0.85); }
-}
-@keyframes aPin2 {
-  0% { opacity: 0; transform: scale(0.72); }
-  15.7607% { opacity: 0; transform: scale(0.72); animation-timing-function: ease-out; }
-  19.5607% { opacity: 1; transform: scale(1); }
-  54% { opacity: 1; transform: scale(1); }
-  54.01% { opacity: 0; transform: scale(0.72); }
-  100% { opacity: 0; transform: scale(0.72); }
-}
-@keyframes aRing2 {
-  0% { opacity: 0; transform: scale(0.85); }
-  15.7607% { opacity: 0; transform: scale(0.85); animation-timing-function: ease-out; }
-  16.7607% { opacity: 0.85; transform: scale(0.95); animation-timing-function: ease-out; }
-  24.2607% { opacity: 0; transform: scale(1.40); }
-  24.7607% { opacity: 0; transform: scale(0.85); }
-  33% { opacity: 0; transform: scale(0.85); animation-timing-function: ease-out; }
-  34% { opacity: 0.65; transform: scale(0.95); animation-timing-function: ease-out; }
-  41.5% { opacity: 0; transform: scale(1.40); }
-  42% { opacity: 0; transform: scale(0.85); }
-  100% { opacity: 0; transform: scale(0.85); }
-}
-@keyframes aPin3 {
-  0% { opacity: 0; transform: scale(0.72); }
-  21.5% { opacity: 0; transform: scale(0.72); animation-timing-function: ease-out; }
-  25.3% { opacity: 1; transform: scale(1); }
-  54% { opacity: 1; transform: scale(1); }
-  54.01% { opacity: 0; transform: scale(0.72); }
-  100% { opacity: 0; transform: scale(0.72); }
-}
-@keyframes aRing3 {
-  0% { opacity: 0; transform: scale(0.85); }
-  21.5% { opacity: 0; transform: scale(0.85); animation-timing-function: ease-out; }
-  22.5% { opacity: 0.85; transform: scale(0.95); animation-timing-function: ease-out; }
-  30% { opacity: 0; transform: scale(1.40); }
-  30.5% { opacity: 0; transform: scale(0.85); }
-  34% { opacity: 0; transform: scale(0.85); animation-timing-function: ease-out; }
-  35% { opacity: 0.65; transform: scale(0.95); animation-timing-function: ease-out; }
-  42.5% { opacity: 0; transform: scale(1.40); }
-  43% { opacity: 0; transform: scale(0.85); }
-  100% { opacity: 0; transform: scale(0.85); }
-}
-@keyframes aRoute {
-  0% { opacity: 0.7500; }
-  0.5% { opacity: 0.8536; }
-  1% { opacity: 0.9330; }
-  1.5% { opacity: 0.9830; }
-  2% { opacity: 1.0000; }
-  46% { opacity: 1.0000; }
-  46.5% { opacity: 0.9830; }
-  47% { opacity: 0.9330; }
-  47.5% { opacity: 0.8536; }
-  48% { opacity: 0.7500; }
-  48.5% { opacity: 0.6294; }
-  49% { opacity: 0.5000; }
-  49.5% { opacity: 0.3706; }
-  50% { opacity: 0.2500; }
-  50.5% { opacity: 0.1464; }
-  51% { opacity: 0.0670; }
-  51.5% { opacity: 0.0170; }
-  52% { opacity: 0.0000; }
-  96% { opacity: 0.0000; }
-  96.5% { opacity: 0.0170; }
-  97% { opacity: 0.0670; }
-  97.5% { opacity: 0.1464; }
-  98% { opacity: 0.2500; }
-  98.5% { opacity: 0.3706; }
-  99% { opacity: 0.5000; }
-  99.5% { opacity: 0.6294; }
-  100% { opacity: 0.7500; }
-}
-@keyframes aDraw {
-  0% { stroke-dashoffset: 84.3137; }
-  21.5% { stroke-dashoffset: 0; }
-  54% { stroke-dashoffset: 0; }
-  54.01% { stroke-dashoffset: 100; }
-  96% { stroke-dashoffset: 100; }
-  100% { stroke-dashoffset: 84.3137; }
-}
-@keyframes bPin1 {
-  0% { opacity: 1; transform: scale(1); }
-  4% { opacity: 1; transform: scale(1); }
-  4.01% { opacity: 0; transform: scale(0.72); }
-  45% { opacity: 0; transform: scale(0.72); }
-  45.01% { opacity: 1; transform: scale(1); }
-  100% { opacity: 1; transform: scale(1); }
-}
-@keyframes bRing1 {
-  0% { opacity: 0; transform: scale(0.85); }
-  46% { opacity: 0; transform: scale(0.85); animation-timing-function: ease-out; }
-  47% { opacity: 0.85; transform: scale(0.95); animation-timing-function: ease-out; }
-  54.5% { opacity: 0; transform: scale(1.40); }
-  55% { opacity: 0; transform: scale(0.85); }
-  82% { opacity: 0; transform: scale(0.85); animation-timing-function: ease-out; }
-  83% { opacity: 0.65; transform: scale(0.95); animation-timing-function: ease-out; }
-  90.5% { opacity: 0; transform: scale(1.40); }
-  91% { opacity: 0; transform: scale(0.85); }
-  100% { opacity: 0; transform: scale(0.85); }
-}
-@keyframes bPin2 {
-  0% { opacity: 1; transform: scale(1); }
-  4% { opacity: 1; transform: scale(1); }
-  4.01% { opacity: 0; transform: scale(0.72); }
-  66.5557% { opacity: 0; transform: scale(0.72); animation-timing-function: ease-out; }
-  70.3557% { opacity: 1; transform: scale(1); }
-  100% { opacity: 1; transform: scale(1); }
-}
-@keyframes bRing2 {
-  0% { opacity: 0; transform: scale(0.85); }
-  66.5557% { opacity: 0; transform: scale(0.85); animation-timing-function: ease-out; }
-  67.5557% { opacity: 0.85; transform: scale(0.95); animation-timing-function: ease-out; }
-  75.0557% { opacity: 0; transform: scale(1.40); }
-  75.5557% { opacity: 0; transform: scale(0.85); }
-  83% { opacity: 0; transform: scale(0.85); animation-timing-function: ease-out; }
-  84% { opacity: 0.65; transform: scale(0.95); animation-timing-function: ease-out; }
-  91.5% { opacity: 0; transform: scale(1.40); }
-  92% { opacity: 0; transform: scale(0.85); }
-  100% { opacity: 0; transform: scale(0.85); }
-}
-@keyframes bPin3 {
-  0% { opacity: 1; transform: scale(1); }
-  4% { opacity: 1; transform: scale(1); }
-  4.01% { opacity: 0; transform: scale(0.72); }
-  71.5% { opacity: 0; transform: scale(0.72); animation-timing-function: ease-out; }
-  75.3% { opacity: 1; transform: scale(1); }
-  100% { opacity: 1; transform: scale(1); }
-}
-@keyframes bRing3 {
-  0% { opacity: 0; transform: scale(0.85); }
-  71.5% { opacity: 0; transform: scale(0.85); animation-timing-function: ease-out; }
-  72.5% { opacity: 0.85; transform: scale(0.95); animation-timing-function: ease-out; }
-  80% { opacity: 0; transform: scale(1.40); }
-  80.5% { opacity: 0; transform: scale(0.85); }
-  84% { opacity: 0; transform: scale(0.85); animation-timing-function: ease-out; }
-  85% { opacity: 0.65; transform: scale(0.95); animation-timing-function: ease-out; }
-  92.5% { opacity: 0; transform: scale(1.40); }
-  93% { opacity: 0; transform: scale(0.85); }
-  100% { opacity: 0; transform: scale(0.85); }
-}
-@keyframes bRoute {
-  0% { opacity: 0.2500; }
-  0.5% { opacity: 0.1464; }
-  1% { opacity: 0.0670; }
-  1.5% { opacity: 0.0170; }
-  2% { opacity: 0.0000; }
-  46% { opacity: 0.0000; }
-  46.5% { opacity: 0.0170; }
-  47% { opacity: 0.0670; }
-  47.5% { opacity: 0.1464; }
-  48% { opacity: 0.2500; }
-  48.5% { opacity: 0.3706; }
-  49% { opacity: 0.5000; }
-  49.5% { opacity: 0.6294; }
-  50% { opacity: 0.7500; }
-  50.5% { opacity: 0.8536; }
-  51% { opacity: 0.9330; }
-  51.5% { opacity: 0.9830; }
-  52% { opacity: 1.0000; }
-  96% { opacity: 1.0000; }
-  96.5% { opacity: 0.9830; }
-  97% { opacity: 0.9330; }
-  97.5% { opacity: 0.8536; }
-  98% { opacity: 0.7500; }
-  98.5% { opacity: 0.6294; }
-  99% { opacity: 0.5000; }
-  99.5% { opacity: 0.3706; }
-  100% { opacity: 0.2500; }
-}
-@keyframes bDraw {
-  0% { stroke-dashoffset: 0; }
-  4% { stroke-dashoffset: 0; }
-  4.01% { stroke-dashoffset: 100; }
-  46% { stroke-dashoffset: 100; }
-  71.5% { stroke-dashoffset: 0; }
-  100% { stroke-dashoffset: 0; }
-}
-@keyframes statusA {
-  0% { opacity: 0.7500; }
-  0.5% { opacity: 0.8536; }
-  1% { opacity: 0.9330; }
-  1.5% { opacity: 0.9830; }
-  2% { opacity: 1.0000; }
-  46% { opacity: 1.0000; }
-  46.5% { opacity: 0.9830; }
-  47% { opacity: 0.9330; }
-  47.5% { opacity: 0.8536; }
-  48% { opacity: 0.7500; }
-  48.5% { opacity: 0.6294; }
-  49% { opacity: 0.5000; }
-  49.5% { opacity: 0.3706; }
-  50% { opacity: 0.2500; }
-  50.5% { opacity: 0.1464; }
-  51% { opacity: 0.0670; }
-  51.5% { opacity: 0.0170; }
-  52% { opacity: 0.0000; }
-  96% { opacity: 0.0000; }
-  96.5% { opacity: 0.0170; }
-  97% { opacity: 0.0670; }
-  97.5% { opacity: 0.1464; }
-  98% { opacity: 0.2500; }
-  98.5% { opacity: 0.3706; }
-  99% { opacity: 0.5000; }
-  99.5% { opacity: 0.6294; }
-  100% { opacity: 0.7500; }
-}
-@keyframes statusB {
-  0% { opacity: 0.2500; }
-  0.5% { opacity: 0.1464; }
-  1% { opacity: 0.0670; }
-  1.5% { opacity: 0.0170; }
-  2% { opacity: 0.0000; }
-  46% { opacity: 0.0000; }
-  46.5% { opacity: 0.0170; }
-  47% { opacity: 0.0670; }
-  47.5% { opacity: 0.1464; }
-  48% { opacity: 0.2500; }
-  48.5% { opacity: 0.3706; }
-  49% { opacity: 0.5000; }
-  49.5% { opacity: 0.6294; }
-  50% { opacity: 0.7500; }
-  50.5% { opacity: 0.8536; }
-  51% { opacity: 0.9330; }
-  51.5% { opacity: 0.9830; }
-  52% { opacity: 1.0000; }
-  96% { opacity: 1.0000; }
-  96.5% { opacity: 0.9830; }
-  97% { opacity: 0.9330; }
-  97.5% { opacity: 0.8536; }
-  98% { opacity: 0.7500; }
-  98.5% { opacity: 0.6294; }
-  99% { opacity: 0.5000; }
-  99.5% { opacity: 0.3706; }
-  100% { opacity: 0.2500; }
-}
-
-
-.sh-left .eyebrow { animation: fadeUp 0.7s ease-out both; }
-.sh-left h1 { animation: fadeUp 0.8s 0.1s ease-out both; }
-.sh-left .sh-sub { animation: fadeUp 0.85s 0.2s ease-out both; }
-.sh-left .form-dark { animation: fadeUp 0.9s 0.3s ease-out both; }
-.sh-left .privacy { animation: fadeUp 0.9s 0.38s ease-out both; }
-.sh-right img.bg {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 48%;
-  filter: brightness(0.74);
-  display: block;
-  animation: kenBurns 10s ease-in-out infinite;
-  will-change: transform;
-}
-.sh-right .dot { width: 6px; height: 6px; border-radius: 50%; background: #C9A227; display: inline-block; }
-.app-card {
-  position: absolute;
-  left: 26px;
-  right: 26px;
-  bottom: 26px;
-  background: #141413;
-  border: 1.5px solid rgba(201,162,39,0.72);
-  border-radius: 16px;
-  overflow: hidden;
-  box-shadow: 0 30px 70px rgba(0,0,0,0.78);
-  animation: fadeUp 0.9s 0.25s ease-out 1 both;
-}
-.app-bar {
-  background: #161615;
-  padding: 9px 14px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border-bottom: 1px solid #2A2925;
-  font-size: 11.5px;
-}
-.app-bar .l { display: flex; align-items: center; gap: 8px; color: #D8D2C5; font-weight: 600; }
-.dots { display: flex; gap: 5px; }
-.dots span { width: 7px; height: 7px; border-radius: 50%; background: #3A3833; }
-.live-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 10.5px;
-  font-weight: 700;
-  color: #F3D98B;
-  background: rgba(201,162,39,0.14);
-  border: 1px solid rgba(201,162,39,0.4);
-  padding: 3px 9px;
-  border-radius: 999px;
-}
-.map-stage {
-  position: relative;
-  background: #E8EEF5;
-}
-.map-stage img {
-  width: 100%;
-  display: block;
-}
-/* Live Animated Route Overlay right on top of the REAL MapDue Live Site Map */
-.route-svg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-}
-.route { opacity: 0; }
-.r-base, .r-case {
-  fill: none;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-dasharray: 100 200;
-  stroke-dashoffset: 100;
-}
-.r-case { stroke: rgba(27,27,25,0.55); stroke-width: 2.65; }
-.r-base { stroke: #D8AE2C; stroke-width: 1.75; }
-.pin, .p-ring { opacity: 0; }
-.p-ring { transform-box: fill-box; transform-origin: center; }
-
-/* Floating live route + floor verification toast */
-.live-toast {
-  opacity: 1;
-  position: absolute;
-  left: 14px;
-  bottom: 14px;
-  width: 310px;
-  height: 58px;
-  background: rgba(14,14,14,0.94);
-  border: 1px solid rgba(201,162,39,0.7);
-  border-radius: 12px;
-  box-shadow: 0 16px 36px rgba(0,0,0,0.45);
-  overflow: hidden;
-}
-.status-heading {
-  position: absolute;
-  left: 14px;
-  top: 10px;
-  font-size: 13px;
-  line-height: 18px;
-  font-weight: 700;
-  color: #FAF9F4;
-  white-space: nowrap;
-}
-.status-layer {
-  position: absolute;
-  left: 14px;
-  top: 28px;
-  font-size: 12px;
-  line-height: 18px;
-  color: #CFC9B8;
-  white-space: nowrap;
-}
- .badge-stack {
-  position: absolute;
-  right: 14px;
-  top: 14.5px;
-  flex: 0 0 88px;
-  width: 88px;
-  height: 27px;
-}
-.t-badge {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 999px;
-  font-size: 11px;
-  font-weight: 700;
-  white-space: nowrap;
-  border: 1px solid rgba(47,125,78,0.55);
-  background: rgba(47,125,78,0.24);
-  color: #84E4AA;
-}
-.t-badge.pending {
-  background: rgba(201,162,39,0.16);
-  color: #F3D98B;
-  border-color: rgba(201,162,39,0.45);
-}
-.t-txt { white-space: nowrap; }
-.t-txt strong { display: block; font-size: 13px; line-height: 18px; color: #FAF9F4; }
-.t-txt span { display: block; font-size: 12px; line-height: 18px; color: #CFC9B8; }
-
-.a-pin1 { animation: aPin1 10s linear infinite; }
-.a-ring1 { animation: aRing1 10s linear infinite; }
-.a-pin2 { animation: aPin2 10s linear infinite; }
-.a-ring2 { animation: aRing2 10s linear infinite; }
-.a-pin3 { animation: aPin3 10s linear infinite; }
-.a-ring3 { animation: aRing3 10s linear infinite; }
-.route-a { animation: aRoute 10s linear infinite; }
-.a-draw { animation: aDraw 10s linear infinite; }
-.b-pin1 { animation: bPin1 10s linear infinite; }
-.b-ring1 { animation: bRing1 10s linear infinite; }
-.b-pin2 { animation: bPin2 10s linear infinite; }
-.b-ring2 { animation: bRing2 10s linear infinite; }
-.b-pin3 { animation: bPin3 10s linear infinite; }
-.b-ring3 { animation: bRing3 10s linear infinite; }
-.route-b { animation: bRoute 10s linear infinite; }
-.b-draw { animation: bDraw 10s linear infinite; }
-.status-a { animation: statusA 10s linear infinite; }
-.status-b { animation: statusB 10s linear infinite; }
-
-@font-face{font-family:"Inter";src:url("fonts/inter-latin-wght-normal.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
-:root{--gold:#C9A227;--gold-dk:#8A6D12;--ink:#0A0A0A;--ink2:#3A3A3A;--muted:#5E5A50;--paper:#F7F4EC;--card:#FFFDF8;--line:#E4DCCB;--radius:14px}
-.skip{position:absolute;left:-999px;top:8px;background:#000;color:#fff;padding:10px 14px;z-index:100;border-radius:8px}
-.skip:focus{left:8px}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:16px}
-a{color:inherit;text-decoration:none}
-.nav-links a{transition:color .15s ease;white-space:nowrap}
-.nav-links a:hover{color:#FAF9F4}
-.nav-links a.nav-btn{color:#0E0E0E}
-.nav-links a.nav-btn:hover{background:#D8B448}
-:focus-visible{outline:3px solid #F3D98B;outline-offset:3px}
-.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-img{max-width:100%}
-.sh-left,.sh-right,.mb-grid>*,.ap-grid>*{min-width:0}
-/* final + form */
-.form-wrap{margin-top:0;background:#fff;color:var(--ink);border-radius:18px;padding:24px;max-width:640px}
-.form-wrap h3{font-size:22px}
-.form-wrap .intro{margin-top:6px;color:var(--ink2);font-size:15.5px}
-form{margin-top:18px;display:grid;gap:14px}
-.row2{display:grid;gap:14px}
-label{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
-label .opt{font-weight:400;color:var(--muted)}
-input,select{width:100%;min-height:48px;border:1.5px solid #CFC6B2;border-radius:10px;padding:10px 12px;font:inherit;font-size:16px;background:#fff;color:var(--ink)}
-#f-heard-other-wrap input{min-height:40px;max-width:100%;font-size:15px}
-input:focus,select:focus{border-color:var(--ink);outline:3px solid var(--gold);outline-offset:1px}
-.err{color:#A1260D;font-size:13.5px;margin-top:4px;display:none}
-.invalid .err{display:block}
-.invalid input,.invalid select{border-color:#A1260D}
-.consent{font-size:13px;line-height:1.5;color:#4A463C}
-.consent a{text-decoration:underline}
-.btn-lite{background:#fff;color:var(--ink);border:1.5px solid var(--ink)}
-.btn-lite:hover{background:var(--paper)}
-.ea-fallback{display:none;margin-top:18px;background:#F2F7EC;border:1px solid #B9D3A0;color:#1F3A10;border-radius:12px;padding:16px}
-.ea-fallback.show{display:grid;gap:12px}
-.ea-fallback p{font-weight:600}
-.ea-fallback textarea{width:100%;min-height:180px;overflow:hidden;resize:vertical;border:1.5px solid #CFC6B2;border-radius:10px;padding:10px 12px;font:inherit;font-size:15px;line-height:1.45;background:#fff;color:var(--ink)}
-.ea-fallback textarea:focus{border-color:var(--ink);outline:3px solid var(--gold);outline-offset:1px}
-.ea-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.ea-copied{font-size:13.5px;font-weight:600;color:#1F3A10;min-height:1.2em}
-.form-note{margin-top:4px;font-size:13px;line-height:1.5;color:var(--muted)}
-.form-note a{text-decoration:underline;text-underline-offset:3px;color:inherit}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:12px;background:var(--ink);color:#fff;font-weight:600;font-size:16px;text-decoration:none;border:0;cursor:pointer;font-family:inherit}
-.btn:hover{background:#26231c}
-.btn-sm{min-height:44px;padding:0 16px;font-size:15px}
-.form-dark{margin:0;border:0;width:100%}
-form.form-dark .f-inp{min-width:0;width:100%;min-height:0;padding:14px 16px;font-family:inherit;font-size:14.5px;line-height:normal;background:#171716;color:#FAF9F4;border:1px solid #35332E;border-radius:11px}
-form.form-dark .f-inp::placeholder{color:#9A9488;opacity:1}
-form.form-dark .f-inp:focus{outline:3px solid #C9A227;outline-offset:1px;border-color:#C9A227}
-.form-dark .f-btn{border:0;font-family:inherit;line-height:normal;cursor:pointer;white-space:nowrap}
-.form-dark .f-btn:hover{background:#AC4516}
-.early-access-details{max-width:640px;margin:0 auto;text-align:left}
-.early-access-details[hidden],#f-heard-other-wrap[hidden]{display:none}
-.early-access-details .f{min-width:0}
-.early-access-details form{color:#0A0A0A}
-footer .foot-bar a:hover{text-decoration:underline}
-:focus-visible{outline:3px solid #C9A227;outline-offset:3px}
-@media(min-width:768px){.row2{grid-template-columns:1fr 1fr}}
-@media(min-width:1024px){.form-wrap{padding:32px}}
-
-@media(min-width:901px) and (max-width:1240px){
-  nav{padding:24px 36px;gap:20px}
-  .nav-links{gap:18px;font-size:13px}
-  nav img{height:30px}
-  .sh-left{padding:64px 36px}
-  .mobile-band,.caps,.about-paper{padding:72px 36px}
-  footer{padding:72px 36px 36px}
-  h1{font-size:46px}
-  .mb-grid,.ap-grid{gap:36px}
-  .cap-card{padding:26px 22px}
-  .mb-phones{gap:14px}
-  .ph{width:min(204px,45%)}
-  .app-bar{gap:8px;flex-wrap:wrap}
-  .ls-row{gap:12px}
-}
-@media(max-width:900px){
-  nav{padding:20px 28px;flex-wrap:wrap;gap:16px}
-  .nav-links{width:100%;justify-content:space-between;gap:12px;flex-wrap:wrap}
-  .split-hero{grid-template-columns:minmax(0,1fr);min-height:0}
-  .sh-left{padding:56px 28px 48px}
-  .sh-right{min-height:480px;border-left:0;display:flex;flex-direction:column;justify-content:flex-end}
-  .sh-right img.bg{position:absolute;inset:0}
-  .sh-right .app-card{position:relative;left:auto;right:auto;bottom:auto;margin:72px 26px 26px}
-  .mobile-band,.caps,.about-paper{padding:64px 28px}
-  footer{padding:64px 28px 36px}
-  .mb-grid,.ap-grid{grid-template-columns:minmax(0,1fr);gap:36px}
-  .cap-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-  h1{font-size:48px}
-  h2{font-size:36px}
-  .caps-sub{margin-bottom:36px}
-  .mb-visual{height:560px}
-}
-@media(max-width:600px){
-  nav{padding:16px 20px;gap:12px}
-  nav img{height:30px;width:auto}
-  .nav-links{display:grid;grid-template-columns:1fr 1fr;gap:6px 16px;font-size:13px}
-  .nav-links a{padding:8px 0}
-  .nav-links .nav-btn{grid-column:1/-1;text-align:center;margin-top:4px;padding:10px 16px}
-  .sh-left{padding:40px 20px 36px}
-  .eyebrow{margin-bottom:20px;font-size:11px;padding:7px 12px}
-  h1{font-size:38px;line-height:1.1;letter-spacing:-.03em}
-  h2{font-size:30px}
-  .sh-sub{font-size:16px;margin-bottom:26px}
-  form.form-dark{flex-direction:column;gap:10px}
-  form.form-dark .f-inp{flex:none;min-height:48px;font-size:16px}
-  .form-dark .f-btn{min-height:48px;padding:12px 16px}
-  .sh-right{min-height:0}
-  .sh-right .app-card{margin:64px 12px 20px;border-radius:12px}
-  .app-bar{padding:10px 12px;flex-wrap:wrap;gap:6px;font-size:11px}
-  .app-bar .dots{display:none}
-  .live-pill{font-size:10px}
-  .live-toast{left:8px;bottom:8px;width:auto;min-width:0;right:8px;height:auto;min-height:52px;padding:8px 10px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:6px;border-radius:10px}
-  .status-heading{position:static;grid-column:1;grid-row:1;font-size:12px;white-space:normal}
-  .status-layer{position:static;grid-column:1 / -1;grid-row:2;font-size:10px;white-space:normal}
-  .badge-stack{position:relative;top:auto;right:auto;grid-column:2;grid-row:1;justify-self:end;width:66px;height:22px}
-  .t-badge{font-size:10px}
-  .mobile-band,.caps,.about-paper{padding:48px 20px}
-  footer{padding:48px 20px 28px}
-  .mb-copy p,.caps-sub,.ap-copy p{font-size:16px}
-  .ls-row{padding:13px 14px;gap:10px}
-  .st-green,.st-amber{flex:none;white-space:nowrap}
-  .mb-visual{height:auto;min-height:420px;border-radius:16px;display:flex;align-items:center;padding:28px 12px 20px}
-  .mb-visual img.bg{position:absolute;inset:0}
-  .mb-phones{position:relative;inset:auto;width:100%;gap:10px}
-  .ph{width:calc(50% - 5px);min-width:0;border-width:3px;border-radius:18px}
-  .cap-grid{grid-template-columns:minmax(0,1fr);gap:14px}
-  .cap-card{padding:24px 22px}
-  .ap-photo{height:260px;border-radius:16px}
-  .form-wrap{padding:20px 16px;border-radius:14px}
-  footer h2{line-height:1.15}
-  .foot-bar{margin-top:44px;flex-direction:column;align-items:flex-start;gap:16px;line-height:1.7}
-  .foot-bar img{width:auto}
-}
-@media(prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  *,*::before,*::after{animation:none!important;transition:none!important}
-  .route-a,.a-pin1,.a-pin2,.a-pin3{opacity:1}
-  .a-draw{stroke-dashoffset:0}
-  .status-a{opacity:1}
-  .status-b,.route-b{opacity:0}
-}
-
-
-/* === LOCKED FIXED HEADER & SLIM FIXED FOOTER BAR === */
-body { padding-top: 68px; padding-bottom: 52px; }
-section[id], footer[id], #early-access-form { scroll-margin-top: 84px; }
-nav {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 60;
-  padding: 15px 80px;
-  background: rgba(14,14,14,0.88);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border-bottom: 1px solid rgba(255,255,255,0.09);
-}
-footer { padding-bottom: 72px; }
-.foot-bar {
-  position: fixed;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  z-index: 50;
-  margin-top: 0;
-  padding: 11px 80px;
-  background: rgba(14,14,14,0.92);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border-top: 1px solid rgba(255,255,255,0.09);
-}
-.foot-bar img { height: 22px; }
-@media(max-width:1100px){
-  body { padding-top: 64px; }
-  nav { padding: 13px 36px; }
-  .foot-bar { padding: 10px 36px; }
-}
-@media(max-width:900px){
-  body { padding-top: 84px; }
-  nav { padding: 11px 24px; gap: 8px; }
-  .foot-bar { padding: 10px 24px; font-size: 12px; }
-}
-@media(max-width:600px){
-  body { padding-top: 82px; padding-bottom: 58px; }
-  section[id], footer[id], #early-access-form { scroll-margin-top: 90px; }
-  nav { padding: 9px 14px; gap: 6px; flex-wrap: wrap; }
-  nav img { height: 22px; }
-  .nav-links {
-    display: flex;
-    width: 100%;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px;
-    font-size: 11.5px;
-    flex-wrap: nowrap;
-  }
-  .nav-links a { padding: 3px 0; white-space: nowrap; }
-  .nav-links .nav-btn {
-    margin-top: 0;
-    padding: 6px 10px;
-    font-size: 11.5px;
-    border-radius: 8px;
-  }
-  footer { padding-bottom: 52px; }
-  .foot-bar {
-    margin-top: 0;
-    padding: 7px 12px calc(7px + env(safe-area-inset-bottom, 0px));
-    flex-direction: row;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: center;
-    gap: 3px 8px;
-    font-size: 10.5px;
-    line-height: 1.3;
-    text-align: center;
-  }
-  .foot-bar img { height: 15px; }
-}
-
-</style>
+<meta name="twitter:title" content="MapDue — Your yard, your gear, and every bin.">
+<meta name="twitter:image" content="https://mapdue.com/final-assets/og-image.png">
+<!-- No third-party scripts, fonts, analytics or cookies. Inter is self-hosted (OFL, see /fonts/). -->
+<link rel="stylesheet" href="/styles.css">
 </head>
-<body><a class="skip" href="#main">Skip to content</a>
+<body>
+<a class="skip" href="#main">Skip to content</a>
 <header>
   <nav aria-label="Primary">
-    <a href="#top" aria-label="MapDue home"><img src="img/2027/mapdue-lockup-dark.png" width="1120" height="288" alt="MapDue"/></a>
-    <div class="nav-links">
-      <a href="#top">Live Site Maps</a>
-      <a href="#mobile">Mobile on the Floor</a>
-      <a href="#capabilities">Capabilities</a>
-      <a href="#why-mapdue">Why MapDue</a>
-      <a class="nav-btn" href="#early-access" data-open-form>Get early access</a>
+    <a href="/" aria-label="MapDue home"><img src="/final-assets/mapdue-lockup-dark.png" width="1120" height="288" alt="MapDue"/></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="nav-links" id="site-menu">
+      <a href="/#live-maps">Live Maps</a>
+      <a href="/#mobile">Mobile</a>
+      <a href="/#capabilities">Capabilities</a>
+      <a href="/about">About</a>
     </div>
+    <a class="nav-btn" href="/#early-access">Get early access</a>
   </nav>
 </header>
-
-
-  <main id="main">
-  <section class="split-hero" id="top">
+<main id="main">
+<section class="split-hero" id="top">
     <div class="sh-left">
       <div class="eyebrow"><span class="live-dot"></span> Welcome 2027 · Early Access</div>
       <h1>Your yard, your gear, and every bin. <span>Alive on one map.</span></h1>
       <p class="sh-sub">MapDue turns your buildings, yards, walk-in storage containers, and equipment into one living site map that crews can actually use on desktop and right on the floor.</p>
-      <form class="form-dark email-start" action="#early-access">
-        <label class="sr-only" for="hero-email">Work email</label>
-        <input class="f-inp" id="hero-email" type="email" name="email" autocomplete="email" inputmode="email" placeholder="name@company.com" required aria-controls="early-access-form">
-        <button class="f-btn" type="submit">Get early access</button>
-      </form>
+      <div class="hero-actions"><a class="cta-gold" href="/#early-access">Get early access</a><a class="hero-secondary" href="/#live-maps">Explore Live Maps →</a></div>
       <p class="privacy">Early access opens in 2027. We’ll only use your email for MapDue early-access updates.</p>
     </div>
 
     <div class="sh-right right">
-      <img class="bg" src="img/2027/hero-obsidian-facility.jpg" width="1280" height="720" fetchpriority="high" alt="Twilight operations campus"/>
+      <img class="bg" src="/img/2027/hero-obsidian-facility.jpg" width="1280" height="720" fetchpriority="high" alt="Twilight operations campus"/>
       <div class="scrim"></div>
       <div class="app-card">
         <div class="app-bar">
@@ -1059,7 +55,7 @@ footer { padding-bottom: 72px; }
           <span class="live-pill"><span class="dot"></span> Live Walking Route · 3 Stops</span>
         </div>
         <div class="map-stage">
-          <img src="img/2027/live-site-map.png" width="2880" height="1800" fetchpriority="high" alt="MapDue Live Site Map"/>
+          <img src="/img/2027/live-site-map.png" width="2880" height="1800" fetchpriority="high" alt="MapDue Live Site Map"/>
           <svg class="route-svg" viewBox="0 0 640 400" preserveAspectRatio="none" aria-hidden="true">
           <g class="route route-a">
             <path class="r-case a-draw" pathLength="100" d="M 231.8 147.6 L 231.8 215.55 L 336.9 215.55 L 336.9 192 L 336.9 174 L 376 174"/>
@@ -1111,12 +107,44 @@ footer { padding-bottom: 72px; }
     </div>
   </section>
 
+  <section class="story" id="live-maps">
+    <div class="kicker">Live Site Maps</div>
+    <h2>A live site map your crew can actually use.</h2>
+    <p class="story-lede">MapDue publishes one living site map for the yard, warehouse, shop, and the gear parked on site. Status stays plain: Service up to date · Parked.</p>
+    <div class="map-frame">
+      <img loading="lazy" decoding="async" src="/final-assets/live-site-map.png" width="2880" height="1800" alt="Ridge Yard Live Site Map showing Service up to date and Parked"/>
+    </div>
+    <div class="workflow-head">
+      <div class="kicker">Space Builder → Live Maps</div>
+      <h3>Draw the property once. Run it from the live map.</h3>
+      <p class="story-lede">Space Builder is where the layout is authored on desktop. Live Maps is where crews use that published map to find bins, assets, and the next stop.</p>
+    </div>
+    <div class="workflow">
+      <article>
+        <div class="step">01 · SPACE BUILDER</div>
+        <h3>Lay out the site</h3>
+        <p>Place buildings, yards, gates, containers, racks, and zones so the property matches how the crew walks it.</p>
+      </article>
+      <article>
+        <div class="step">02 · PUBLISH</div>
+        <h3>Publish the live map</h3>
+        <p>The authored layout becomes the Live Site Map, with stock, assets, and tickets tied to the places they belong.</p>
+      </article>
+      <article>
+        <div class="step">03 · LIVE MAPS</div>
+        <h3>Work from the map</h3>
+        <p>Open the published map on desktop or on the floor, follow numbered stops, and keep counts and service status in view.</p>
+      </article>
+    </div>
+  </section>
+
   <section class="mobile-band" id="mobile">
     <div class="mb-grid">
       <div class="mb-copy">
-        <div class="kicker">Mobile Companion · Built for the Floor</div>
+        <div class="kicker">Mobile · Built for the Floor</div>
         <h2>Run the yard from your pocket.</h2>
-        <p>Skip walking back to a desk to check a spreadsheet. Pull up the live site map right beside the machine, follow numbered walking stops, verify a bin count on the spot, and move a ticket forward before you leave the bay.</p>
+        <p>Pull up the live site map beside the machine, audit a bin, follow numbered walking stops, check a service log, and move a ticket forward before you leave the bay.</p>
+        <div class="mobile-note-wrap"><p class="desk-note">Space Builder authoring is desktop-only.</p></div>
         <div class="live-steps">
           <div class="ls-row">
             <div><strong>Stop 1 · Rack C1 Hydraulic Hose</strong><span>Checked off on the floor · synced to office</span></div>
@@ -1132,76 +160,63 @@ footer { padding-bottom: 72px; }
           </div>
         </div>
       </div>
-
       <div class="mb-visual">
-        <img class="bg" src="img/2027/organized-parts-room.jpg" width="1152" height="864" loading="lazy" decoding="async" alt="Organized parts room"/>
+        <img class="bg" src="/img/2027/organized-parts-room.jpg" width="1152" height="864" loading="lazy" decoding="async" alt="Organized parts room"/>
         <div class="mb-phones">
-          <div class="ph hi"><img src="img/2027/mobile-site-map.png" width="780" height="1688" loading="lazy" decoding="async" alt="Mobile Live Site Map"/></div>
-          <div class="ph"><img src="img/2027/mobile-inventory.png" width="780" height="1688" loading="lazy" decoding="async" alt="Mobile Bin Verification"/></div>
+          <div class="ph hi"><img src="/final-assets/mobile-site-map.png" width="780" height="1688" alt="Mobile Live Site Map with Maintenance and service log"/></div>
+          <div class="ph"><img src="/final-assets/mobile-inventory.png" width="780" height="1688" loading="lazy" decoding="async" alt="Mobile inventory with service log and Spot P-01"/></div>
         </div>
       </div>
     </div>
   </section>
 
   <section class="caps" id="capabilities">
-    <div class="kicker">What MapDue Actually Does</div>
+    <div class="kicker">Capabilities</div>
     <h2>One map from the front gate to the back bin.</h2>
-    <p class="caps-sub">No bloated menus and no hunting through three apps to track down one part, rack, or trailer.</p>
+    <p class="caps-sub">Inventory, assets, fleet, maintenance and service due, tickets, and team permissions stay tied to the places your crew already walks.</p>
     <div class="cap-grid">
       <div class="cap-card">
         <div class="cap-num">01</div>
-        <h3>Site Maps &amp; Space Builder</h3>
-        <p>Lay out yards, gates, multi-level buildings, and walk-in storage containers, while department managers organize their own racks and bins.</p>
-      </div>
-      <div class="cap-card">
-        <div class="cap-num">02</div>
-        <h3>Inventory &amp; Bin Tracking</h3>
+        <h3>Inventory</h3>
         <p>Count the bin, verify the stock, move on. Keep parts organized by property or rack without losing history when a shelf moves.</p>
       </div>
       <div class="cap-card">
+        <div class="cap-num">02</div>
+        <h3>Assets</h3>
+        <p>Dedicated records and site pins for engines, pumps, and equipment, with serial number, hours, and specs kept separate from stock.</p>
+      </div>
+      <div class="cap-card">
         <div class="cap-num">03</div>
-        <h3>Multi-Stop Walking Routes</h3>
-        <p>One clean walk, zero backtracking. Turn a parts list or service job into numbered stops across bays, containers, and floors.</p>
+        <h3>Fleet</h3>
+        <p>Vehicles and trailers keep their own records and map pins, including parked status, so the yard and the office stay aligned.</p>
       </div>
       <div class="cap-card">
         <div class="cap-num">04</div>
-        <h3>Maintenance, Calendar &amp; Tickets</h3>
-        <p>Scheduled service, calendar dates, and work tickets stay in sync, with one-click Route All Parts straight onto the live map.</p>
+        <h3>Maintenance &amp; Service Due</h3>
+        <p>Scheduled service, service due dates, and the calendar stay in sync with the asset and the spot on the live map.</p>
       </div>
       <div class="cap-card">
         <div class="cap-num">05</div>
-        <h3>Assets, Fleet &amp; Trailers</h3>
-        <p>Dedicated records and site pins for vehicles, trailers, engines, and pumps with VIN, serial number, hours, and specs kept separate from stock.</p>
+        <h3>Tickets</h3>
+        <p>Work tickets stay linked to the bay, bin, or asset, with numbered walking stops when parts have to be gathered first.</p>
       </div>
       <div class="cap-card">
         <div class="cap-num">06</div>
-        <h3>Department Control &amp; Mobile</h3>
-        <p>Keep restricted rooms private by department while crews check bins, walk routes, and log service straight from their phone.</p>
+        <h3>Team permissions</h3>
+        <p>Keep restricted rooms private by department while crews check bins, walk routes, and log service from the floor.</p>
       </div>
     </div>
-    <p style="margin:22px 0 0;font-size:12.5px;color:#6F6A5E;letter-spacing:.01em">Features vary by plan.</p>
+    <p class="plan-note">Features vary by plan.</p>
   </section>
-
-  <section class="about-paper" id="why-mapdue">
-    <div class="ap-grid">
-      <div class="ap-photo"><img src="img/2027/dawn-yard.jpg" width="1280" height="720" loading="lazy" decoding="async" alt="Golden-hour commercial operations yard"/></div>
-      <div class="ap-copy">
-        <div class="kicker">Why MapDue Exists</div>
-        <h2>Less guesswork across every yard, shop, and job site.</h2>
-        <p>MapDue grew out of real years on both sides of service and field operations, from the office desk to the yard and job site. Good crews were still stuck chasing spreadsheets, texts, and guesswork just to figure out what was on hand and where it actually sat. We built MapDue to give hands-on teams a clear, visual way to stay on top of their spaces, gear, and stock without the clutter.</p>
-      </div>
-    </div>
-  </section>
-
-  </main>
 
   <footer id="early-access">
     <h2>Welcome 2027 with a clearer map.</h2>
     <p class="sub">Early access opens in 2027. Request a spot and we will reach out when your spot opens.</p>
+    <p class="early-access-note">A limited group of approved founding teams start free on all core features during Early Access and lock in founding pricing for 1 year when paid plans launch. No credit card required and no automatic billing.</p>
     <div id="early-access-form" class="early-access-details">
     <div class="form-wrap">
       <h3 data-cta-text>Get early access</h3>
-      <p class="intro">Tell us about your sites. We review every request, and early access begins opening in early 2027. Approved teams get an invite to MapDue, and we'll set up your first property with you. Submitting this form opens your email app with a message to info@mapdue.com. It doesn't create an account.</p>
+      <p class="intro">Tell us about your sites. We review every request. Early access opens in 2027. Approved teams get an invite to MapDue, and we'll set up your first property with you. Submitting this form opens your email app with a message to info@mapdue.com. It doesn't create an account.</p>
       <form id="ea-form" action="mailto:info@mapdue.com?subject=MapDue%20early%20access%20request" method="post" enctype="text/plain" novalidate>
         <div class="row2">
           <div class="f"><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required><p class="err">Please enter your name.</p></div>
@@ -1251,179 +266,13 @@ footer { padding-bottom: 72px; }
     </div>
     </div>
     <p class="privacy">We’ll only use your email for MapDue early-access updates.</p>
-
-    <div class="foot-bar">
-      <img src="img/2027/mapdue-lockup-dark.png" width="1120" height="288" loading="lazy" decoding="async" alt="MapDue"/>
-      <span><a id="contact-link" href="mailto:info@mapdue.com">info@mapdue.com</a> · <a href="/privacy">Privacy</a> · Early access opens in 2027 · © 2027 MapDue</span>
-    </div>
   </footer>
-<script>
-(function () {
-  "use strict";
-  var CONTACT_EMAIL = "info@mapdue.com";
 
-  /* Early-access form: validate, then open a mailto with the fields filled in. No backend.
-     If no mail app is set up, an inline panel lets people copy the address and the request. */
-  var f = document.getElementById("ea-form");
-  var ok = document.getElementById("ea-ok");
-  var requestBox = document.getElementById("ea-request");
-  var copyAddressBtn = document.getElementById("ea-copy-address");
-  var copyRequestBtn = document.getElementById("ea-copy-request");
-  var copiedLive = document.getElementById("ea-copied");
-  var emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-  function field(name) {
-    var el = f.elements.namedItem(name);
-    return el ? (el.value || "").trim() : "";
-  }
-  function announceCopied(btn) {
-    var label = btn.getAttribute("data-label") || btn.textContent;
-    btn.setAttribute("data-label", label);
-    btn.textContent = "Copied";
-    if (copiedLive) copiedLive.textContent = "Copied";
-    if (btn._copiedTimer) clearTimeout(btn._copiedTimer);
-    btn._copiedTimer = setTimeout(function () {
-      btn.textContent = label;
-      if (copiedLive && copiedLive.textContent === "Copied") copiedLive.textContent = "";
-    }, 2000);
-  }
-  function copyViaSelect(el) {
-    el.focus();
-    el.select();
-    if (typeof el.setSelectionRange === "function") el.setSelectionRange(0, el.value.length);
-    try { return document.execCommand("copy"); } catch (err) { return false; }
-  }
-  function copyText(text, btn, sourceEl) {
-    function fallback() {
-      var el = sourceEl;
-      var temp = null;
-      if (!el) {
-        temp = document.createElement("textarea");
-        temp.value = text;
-        temp.setAttribute("readonly", "");
-        temp.style.position = "fixed";
-        temp.style.left = "-9999px";
-        document.body.appendChild(temp);
-        el = temp;
-      }
-      var copied = copyViaSelect(el);
-      if (temp) document.body.removeChild(temp);
-      if (copied) announceCopied(btn);
-    }
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(function () { announceCopied(btn); }).catch(fallback);
-    } else {
-      fallback();
-    }
-  }
-  if (copyAddressBtn) {
-    copyAddressBtn.addEventListener("click", function () {
-      copyText(CONTACT_EMAIL, copyAddressBtn);
-    });
-  }
-  if (copyRequestBtn) {
-    copyRequestBtn.addEventListener("click", function () {
-      copyText(requestBox ? requestBox.value : "", copyRequestBtn, requestBox);
-    });
-  }
-  var heardSelect = document.getElementById("f-heard");
-  var heardOtherWrap = document.getElementById("f-heard-other-wrap");
-  var heardOther = document.getElementById("f-heard-other");
-  function syncHeardOther() {
-    var show = heardSelect && heardSelect.value === "Other";
-    if (heardOtherWrap) heardOtherWrap.hidden = !show;
-    if (heardOther) {
-      heardOther.disabled = !show;
-      if (!show) heardOther.value = "";
-    }
-  }
-  if (heardSelect) heardSelect.addEventListener("change", syncHeardOther);
-  syncHeardOther();
-  f.addEventListener("submit", function (ev) {
-    ev.preventDefault();
-    var first = null;
-    f.querySelectorAll(".f").forEach(function (w) {
-      var el = w.querySelector("input,select");
-      var v = (el.value || "").trim();
-      var bad = false;
-      if (el.required && !v) bad = true;
-      if (el.type === "email" && v && !emailRe.test(v)) bad = true;
-      if (el.type === "tel" && v && v.replace(/\D/g, "").length < 7) bad = true;
-      w.classList.toggle("invalid", bad);
-      el.setAttribute("aria-invalid", bad ? "true" : "false");
-      if (bad && !first) first = el;
-    });
-    if (first) { first.focus(); return; }
-    var subject = "MapDue early access request";
-    var lines = [
-      "Name: " + field("name"),
-      "Company: " + field("company"),
-      "Role: " + field("role"),
-      "Number of properties: " + field("properties")
-    ];
-    if (field("email")) lines.push("Work email: " + field("email"));
-    if (field("phone")) lines.push("Phone: " + field("phone"));
-    if (field("machines")) lines.push("Roughly how many machines: " + field("machines"));
-    var heard = field("heard");
-    if (heard) {
-      var heardValue = heard;
-      if (heard === "Other" && field("heard_other")) heardValue = "Other: " + field("heard_other");
-      lines.push("Heard about us: " + heardValue);
-    }
-    var body = lines.join("\n");
-    var requestText = "Subject: " + subject + "\n\n" + body;
-    if (requestBox) requestBox.value = requestText;
-    var href = "mailto:" + CONTACT_EMAIL
-      + "?subject=" + encodeURIComponent(subject)
-      + "&body=" + encodeURIComponent(body);
-    window.location.href = href;
-    ok.classList.add("show");
-    if (requestBox) {
-      var borders = 0;
-      if (window.getComputedStyle) {
-        var cs = window.getComputedStyle(requestBox);
-        borders = (parseFloat(cs.borderTopWidth) || 0) + (parseFloat(cs.borderBottomWidth) || 0);
-      }
-      requestBox.style.height = "0px";
-      requestBox.style.height = (requestBox.scrollHeight + borders) + "px";
-    }
-    ok.focus();
-  });
-
-  var details = document.getElementById("early-access-form");
-  function openEarlyAccess(email, focusForm) {
-    details.hidden = false;
-    if (typeof email === "string" && email) {
-      document.getElementById("f-email").value = email;
-      var emailInput = document.getElementById("f-email");
-      emailInput.closest(".f").classList.remove("invalid");
-      emailInput.setAttribute("aria-invalid", "false");
-    }
-    if (focusForm) {
-      details.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
-      var fields = Array.prototype.slice.call(f.querySelectorAll("input,select"));
-      var next = fields.find(function (el) { return el.required && !el.value.trim(); }) || f.querySelector('[name="email"]');
-      next.focus({ preventScroll: true });
-    }
-  }
-  document.querySelectorAll(".email-start").forEach(function (start) {
-    start.addEventListener("submit", function (ev) {
-      ev.preventDefault();
-      var input = start.querySelector("input");
-      input.setCustomValidity("");
-      if (!emailRe.test(input.value.trim())) {
-        input.setCustomValidity("Please enter a valid work email.");
-        input.reportValidity();
-        return;
-      }
-      openEarlyAccess(input.value.trim(), true);
-    });
-    start.querySelector("input").addEventListener("input", function () { this.setCustomValidity(""); });
-  });
-  document.querySelectorAll("[data-open-form]").forEach(function (link) {
-    link.addEventListener("click", function () { openEarlyAccess("", false); });
-  });
-  if (window.location.hash === "#early-access") openEarlyAccess("", false);
-})();
-</script>
+</main>
+<div class="foot-bar">
+  <img src="/final-assets/mapdue-lockup-dark.png" width="1120" height="288" loading="lazy" decoding="async" alt="MapDue"/>
+  <span><a id="contact-link" href="mailto:info@mapdue.com">info@mapdue.com</a> · <a href="/privacy">Privacy</a> · Early access opens in 2027 · © 2027 MapDue</span>
+</div>
+<script src="/site.js"></script>
 </body>
 </html>
